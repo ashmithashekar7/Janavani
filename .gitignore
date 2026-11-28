@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+janavani.db
+uploads/
+.DS_Store
+.env
