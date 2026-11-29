@@ -94,6 +94,7 @@
           <button id="snapBtn" class="hidden" aria-label="Take photo">फोटो लें</button>
         </div>
         <video id="video" class="hidden" playsinline autoplay muted></video>
+        <canvas id="canvas" class="hidden"></canvas>
         <label class="label" for="scanFile">या फोटो अपलोड करें (JPG या PNG)</label>
         <input type="file" id="scanFile" accept="image/jpeg,image/png">
         <progress id="ocrProgress" class="hidden" value="0" max="1"></progress>
@@ -186,7 +187,8 @@
   <footer class="footer">
     <p>यह ऐप केवल सामान्य मार्गदर्शन देता है। यह कोई आवेदन जमा नहीं करता।</p>
   </footer>
-
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
   <script src="{{ url_for('static', filename='js/router.js') }}"></script>
   <script src="{{ url_for('static', filename='js/intent.js') }}"></script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
