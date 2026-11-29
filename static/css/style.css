@@ -379,3 +379,7 @@ body.hc .step-list li.current { background: #ffd400; color: #000; }
   .answer-controls { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .answer-controls button { width: auto; flex: 1 1 45%; }
 }
+.sources { margin-top: 12px; display: grid; gap: 8px; }
+.sources a { display: block; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--brand); text-decoration: none; color: var(--fg); font-weight: 600; }
+.sources a:hover { background: var(--bg); }
+.mic-actions { margin-top: 8px; }

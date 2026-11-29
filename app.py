@@ -6,7 +6,7 @@ from collections import defaultdict, deque
 from flask import Flask, jsonify, render_template, request
 
 import db
-import translate as tr
+from translate import translate_text
 import websearch
 
 app = Flask(__name__)
@@ -78,22 +78,10 @@ def ask():
 @app.route("/api/translate", methods=["POST"])
 def translate_route():
     data = request.get_json(silent=True) or {}
-    text = str(data.get("text", ""))
-    target = data.get("target", "auto")
-    if target not in ("auto", "hi", "en"):
-        target = "auto"
-
-    if not text.strip():
-        return jsonify(ok=False, error="empty"), 400
-    if rate_limited("translate"):
-        return jsonify(ok=False, error="busy"), 429
-
-    try:
-        result = tr.translate_text(text, target=target)
-    except Exception:
-        app.logger.exception("translation failed")
-        return jsonify(ok=False, error="server"), 500
-    return jsonify(result), (200 if result.get("ok") else 502)
+    result = translate_text(data.get("text", ""), target=data.get("target", "auto"))
+    if result.get("error") == "empty":
+        return jsonify(result), 400
+    return jsonify(result), (200 if result.get("ok") else 503)
 
 
 if __name__ == "__main__":

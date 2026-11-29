@@ -6,6 +6,9 @@
   const t = (key, vars) => I18N.t(key, vars);
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+  // Optional elements: if one is missing from index.html, its feature is skipped instead of crashing the script.
+  const quiet = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
+
   let services = [];
   let servicesLoaded = false;
   let current = null;
@@ -33,9 +36,10 @@
 
   /* ---------- Output: text and voice together ---------- */
   function clearSources() {
-    const list = $('sources');
-    list.innerHTML = '';
-    list.classList.add('hidden');
+    quiet('sources', list => {
+      list.innerHTML = '';
+      list.classList.add('hidden');
+    });
   }
 
   function show(builder, opts) {
@@ -89,13 +93,13 @@
     $('choices').innerHTML = '';
     show(() => t('web.searching'), { interrupt: true });
     $('status').textContent = t('web.searching');
-    $('webBtn').disabled = true;
+    quiet('webBtn', b => { b.disabled = true; });
 
     const res = await Web.ask(q, { context: opts.context || '', lang: I18N.get(), signal: ctl.signal });
 
     if (webCtl !== ctl) return;           // a newer question replaced this one
     webCtl = null;
-    $('webBtn').disabled = false;
+    quiet('webBtn', b => { b.disabled = false; });
     $('status').textContent = '';
     if (res.error === 'aborted') return;
 
@@ -104,11 +108,11 @@
       const official = !!res.official_found;
       show(() => (official ? t('web.introOfficial') : t('web.introOther')) + ' ' + body + ' ' + t('web.verify'),
         { interrupt: true });
-      Web.renderSources($('sources'), (res.sources || []).concat([searchLinkSource(q)]));
+      quiet('sources', el => Web.renderSources(el, (res.sources || []).concat([searchLinkSource(q)])));
     } else {
       const key = Web.errorKey(res);
       show(() => t(key), { interrupt: true });
-      Web.renderSources($('sources'), [searchLinkSource(q)]);
+      quiet('sources', el => Web.renderSources(el, [searchLinkSource(q)]));
     }
   }
 
@@ -145,7 +149,7 @@
 
     const q = norm(serviceFilter);
     const shown = services.filter(s => serviceMatchesFilter(s, q));
-    $('serviceCount').textContent = t('svc.count', { n: shown.length, total: services.length });
+    quiet('serviceCount', el => { el.textContent = t('svc.count', { n: shown.length, total: services.length }); });
 
     if (!shown.length) {
       const card = document.createElement('div');
@@ -337,7 +341,7 @@
     $('docList').innerHTML = '';
     $('choices').innerHTML = '';
     $('inputBox').value = '';
-    $('webBtn').disabled = false;
+    quiet('webBtn', b => { b.disabled = false; });
     show(() => t('msg.hello'), { interrupt: true });
   }
 
@@ -388,7 +392,7 @@
   /* The one entry point for voice, typed text (and the scan page).
      1. a predefined service  ->  step-by-step help
      2. a short command (next / back / repeat / documents ...)
-     3. anything else         ->  automatic internet lookup                      */
+     3. anything else         ->  automatic internet lookup */
   function handleQuestion(input, opts) {
     opts = opts || {};
     const alts = (Array.isArray(input) ? input : [input])
@@ -438,66 +442,15 @@
   /* ==========================================================
      MICROPHONE
      ========================================================== */
-    /* ---------- Microphone (live text + waves) ---------- */
-    function setListening(on) {
-      $('micWrap').classList.toggle('listening', on);
-      $('micLabel').textContent = on
-        ? (lang === 'hi' ? 'सुन रहा हूँ...' : 'Listening...')
-        : (lang === 'hi' ? 'बोलने के लिए दबाएँ' : 'Tap to speak');
-    }
-  
-    function listen() {
-      if (synth) synth.cancel();
-      if (!SR) {
-        $('banner').textContent = 'इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। नीचे लिखें।';
-        $('banner').classList.remove('hidden');
-        return;
-      }
-  
-      const rec = new SR();
-      rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-      rec.continuous = false;
-      rec.interimResults = true;      // show words as they are spoken
-      rec.maxAlternatives = 3;
-  
-      let finalText = '';
-      let failed = false;
-  
-      rec.onresult = e => {
-        let interim = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          const t = e.results[i][0].transcript;
-          if (e.results[i].isFinal) finalText += t;
-          else interim += t;
-        }
-        $('inputBox').value = (finalText + interim).trim();
-      };
-  
-      rec.onerror = e => {
-        failed = true;
-        $('status').textContent = e.error === 'no-speech'
-          ? (lang === 'hi' ? 'मुझे ठीक से सुनाई नहीं दिया। कृपया धीरे और साफ़ बोलिए।' : 'I could not hear you. Please speak slowly.')
-          : (lang === 'hi' ? 'माइक्रोफ़ोन उपलब्ध नहीं है। कृपया लिखकर आगे बढ़ें।' : 'Microphone not available. Please type instead.');
-      };
-  
-      rec.onend = () => {
-        setListening(false);
-        const text = finalText.trim();
-        finalText = '';
-        if (text) {
-          $('status').textContent = '';
-          handleQuestion(text);
-        } else if (!failed) {
-          $('status').textContent = lang === 'hi'
-            ? 'कुछ सुनाई नहीं दिया। फिर से दबाएँ।'
-            : 'Nothing heard. Tap again.';
-        }
-      };
-  
-      $('status').textContent = '';
-      setListening(true);
-      rec.start();
-    }
+  function setListening(on) {
+    $('micWrap').classList.toggle('listening', on);
+    $('micLabel').textContent = on
+      ? (isHi() ? 'सुन रहा हूँ...' : 'Listening...')
+      : (isHi() ? 'बोलने के लिए दबाएँ' : 'Tap to speak');
+  }
+
+  // Shows the mic state that is currently true (used after start, stop and language change).
+  const setListeningUI = () => setListening(listening);
 
   function errorMessage(code) {
     if (code === 'no-speech') return t('err.noSpeech');
@@ -629,10 +582,10 @@
   }
 
   $('micBtn').addEventListener('click', listen);
-  $('finishBtn').addEventListener('click', finishListening);
-  $('cancelListenBtn').addEventListener('click', cancelListening);
+  quiet('finishBtn', el => el.addEventListener('click', finishListening));
+  quiet('cancelListenBtn', el => el.addEventListener('click', cancelListening));
   $('sendBtn').addEventListener('click', submitTyped);
-  $('webBtn').addEventListener('click', submitWeb);
+  quiet('webBtn', el => el.addEventListener('click', submitWeb));
   $('inputBox').addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -650,18 +603,20 @@
   $('newBtn').addEventListener('click', resetConversation);
 
   // Services page search box
-  $('serviceSearch').addEventListener('input', e => {
-    serviceFilter = e.target.value;
-    renderServiceCards();
-  });
-  $('serviceSearch').addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const q = serviceFilter.trim();
-    if (!q) return;
-    const shown = services.filter(s => serviceMatchesFilter(s, norm(q)));
-    if (!shown.length) lookupOnline(q);
-    else if (shown.length === 1) startService(shown[0]);
+  quiet('serviceSearch', el => {
+    el.addEventListener('input', e => {
+      serviceFilter = e.target.value;
+      renderServiceCards();
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const q = serviceFilter.trim();
+      if (!q) return;
+      const shown = services.filter(s => serviceMatchesFilter(s, norm(q)));
+      if (!shown.length) lookupOnline(q);
+      else if (shown.length === 1) startService(shown[0]);
+    });
   });
 
   // "सुनें" buttons on the How-to-use page
@@ -703,9 +658,10 @@
   });
 
   /* ---------- Settings: voice speed ---------- */
-  const rateRange = $('rateRange');
-  rateRange.value = Speech.getRate();
-  rateRange.addEventListener('input', e => Speech.setRate(e.target.value));
+  quiet('rateRange', el => {
+    el.value = Speech.getRate();
+    el.addEventListener('input', e => Speech.setRate(e.target.value));
+  });
 
   /* ---------- Shared with the scan page ---------- */
   window.janavaniApp = {

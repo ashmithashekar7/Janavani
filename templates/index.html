@@ -57,7 +57,10 @@
               <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             </button>
           </div>
-          <p id="status" class="status" aria-live="polite"></p>
+          <div class="row mic-actions">
+            <button id="finishBtn" aria-label="Finish speaking">बात पूरी हुई</button>
+            <button id="cancelListenBtn" aria-label="Cancel listening">रद्द करें</button>
+          </div>
         <label for="inputBox" class="label" data-i18n="home.typeLabel">या यहाँ लिखें</label>
         <textarea id="inputBox" rows="3" placeholder="जैसे: जन्म प्रमाण पत्र कैसे बनवाएं?" data-i18n-placeholder="home.placeholder"></textarea>
         <div class="row">
@@ -69,7 +72,7 @@
       <div class="card answer-card">
         <div>
           <h3>उत्तर</h3>
-          <div id="answer" class="big" aria-live="polite"></div>
+          <div id="sources" class="sources hidden" aria-live="polite"></div>
         </div>
         <div class="answer-controls">
           <button id="playBtn" aria-label="Play answer">▶ चलाएँ</button>
