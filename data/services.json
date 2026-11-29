@@ -1,0 +1,27 @@
+[
+    {
+      "id": "birth_certificate",
+      "name_hi": "जन्म प्रमाण पत्र",
+      "name_en": "Birth certificate",
+      "synonyms": ["janam", "janm", "janma", "जन्म", "birth"],
+      "steps_hi": [
+        "राज्य या नगर पालिका का जन्म पंजीकरण पोर्टल खोलें",
+        "पंजीकरण करें या लॉगिन करें",
+        "बच्चे और माता-पिता की जानकारी भरें",
+        "अस्पताल की जन्म रिपोर्ट अपलोड करें",
+        "फॉर्म जमा करें और आवेदन संख्या लिख लें"
+      ],
+      "steps_en": [
+        "Open the state or municipal birth registration portal",
+        "Register or log in",
+        "Fill in the child and parent details",
+        "Upload the hospital birth report",
+        "Submit the form and note the application number"
+      ],
+      "docs_hi": ["अस्पताल की जन्म रिपोर्ट", "माता-पिता का पहचान पत्र", "निवास का प्रमाण"],
+      "docs_en": ["Hospital birth report", "Parent identity proof", "Residence proof"],
+      "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+      "fee_note_en": "Check exact fees and rules on the official portal.",
+      "portal": "https://example.gov.in/birth_certificate"
+    }
+  ]
