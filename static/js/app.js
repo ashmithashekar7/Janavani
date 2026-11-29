@@ -438,14 +438,66 @@
   /* ==========================================================
      MICROPHONE
      ========================================================== */
-  function setListeningUI() {
-    const mic = $('micBtn');
-    mic.textContent = listening ? t('mic.listening') : t('home.mic');
-    mic.classList.toggle('listening', listening);
-    mic.setAttribute('aria-pressed', listening ? 'true' : 'false');
-    $('finishBtn').disabled = !listening;
-    $('cancelListenBtn').classList.toggle('hidden', !listening);
-  }
+    /* ---------- Microphone (live text + waves) ---------- */
+    function setListening(on) {
+      $('micWrap').classList.toggle('listening', on);
+      $('micLabel').textContent = on
+        ? (lang === 'hi' ? 'सुन रहा हूँ...' : 'Listening...')
+        : (lang === 'hi' ? 'बोलने के लिए दबाएँ' : 'Tap to speak');
+    }
+  
+    function listen() {
+      if (synth) synth.cancel();
+      if (!SR) {
+        $('banner').textContent = 'इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। नीचे लिखें।';
+        $('banner').classList.remove('hidden');
+        return;
+      }
+  
+      const rec = new SR();
+      rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      rec.continuous = false;
+      rec.interimResults = true;      // show words as they are spoken
+      rec.maxAlternatives = 3;
+  
+      let finalText = '';
+      let failed = false;
+  
+      rec.onresult = e => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += t;
+          else interim += t;
+        }
+        $('inputBox').value = (finalText + interim).trim();
+      };
+  
+      rec.onerror = e => {
+        failed = true;
+        $('status').textContent = e.error === 'no-speech'
+          ? (lang === 'hi' ? 'मुझे ठीक से सुनाई नहीं दिया। कृपया धीरे और साफ़ बोलिए।' : 'I could not hear you. Please speak slowly.')
+          : (lang === 'hi' ? 'माइक्रोफ़ोन उपलब्ध नहीं है। कृपया लिखकर आगे बढ़ें।' : 'Microphone not available. Please type instead.');
+      };
+  
+      rec.onend = () => {
+        setListening(false);
+        const text = finalText.trim();
+        finalText = '';
+        if (text) {
+          $('status').textContent = '';
+          handleQuestion(text);
+        } else if (!failed) {
+          $('status').textContent = lang === 'hi'
+            ? 'कुछ सुनाई नहीं दिया। फिर से दबाएँ।'
+            : 'Nothing heard. Tap again.';
+        }
+      };
+  
+      $('status').textContent = '';
+      setListening(true);
+      rec.start();
+    }
 
   function errorMessage(code) {
     if (code === 'no-speech') return t('err.noSpeech');
