@@ -5,14 +5,13 @@
   
     let services = [];
     let lang = 'hi';
-    let current = null;   // selected service
+    let current = null;
     let stepIndex = 0;
-    let recognition = null;
   
-    /* ---------- Speech output ---------- */
+    /* ---------- Speech output (queues, never cancels) ---------- */
     function speak(text) {
       if (!synth || !text) return;
-      synth.cancel();
+      synth.resume();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
       u.rate = 0.9;
@@ -23,6 +22,11 @@
       $('answer').textContent = text;
       speak(text);
     }
+  
+    /* ---------- Helpers ---------- */
+    const stepsFor = s => (lang === 'hi' ? s.steps_hi : s.steps_en);
+    const docsFor = s => (lang === 'hi' ? s.docs_hi : s.docs_en);
+    const nameFor = s => (lang === 'hi' ? s.name_hi : s.name_en);
   
     /* ---------- Services ---------- */
     async function loadServices() {
@@ -45,40 +49,87 @@
         const btn = document.createElement('button');
         btn.textContent = 'शुरू करें';
         btn.setAttribute('aria-label', `Start ${s.name_en}`);
-        btn.addEventListener('click', () => {
-          startService(s);
-          window.janavaniRouter.go('home');
-        });
+        btn.addEventListener('click', () => startService(s));
         card.append(btn);
         box.append(card);
       });
     }
   
+    /* ---------- Navigation to the steps ---------- */
+    function goToSteps() {
+      window.janavaniRouter.go('home');
+      const title = $('stepTitle');
+      title.setAttribute('tabindex', '-1');
+      setTimeout(() => {
+        title.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        title.focus({ preventScroll: true });
+      }, 200);
+    }
+  
+    /* ---------- Showing steps as text ---------- */
+    function renderSteps() {
+      const steps = stepsFor(current);
+      const list = document.createElement('ol');
+      list.className = 'step-list';
+      steps.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        if (i === stepIndex) {
+          li.className = 'current';
+          li.setAttribute('aria-current', 'step');
+        } else if (i < stepIndex) {
+          li.className = 'done';
+        }
+        list.append(li);
+      });
+      $('stepText').innerHTML = '';
+      $('stepText').append(list);
+      $('stepTitle').textContent = `${nameFor(current)} (${stepIndex + 1}/${steps.length})`;
+    }
+  
+    /* ---------- Steps: text and voice together ---------- */
+    function speakCurrentStep() {
+      const steps = stepsFor(current);
+      const n = stepIndex + 1;
+      const line = lang === 'hi'
+        ? `कदम ${n}: ${steps[stepIndex]}`
+        : `Step ${n}: ${steps[stepIndex]}`;
+      renderSteps();
+      show(line);
+    }
+  
     function startService(s) {
       current = s;
       stepIndex = 0;
-      $('stepTitle').textContent = `${s.name_hi} (1/${s.steps_hi.length})`;
-      speakStep();
-    }
-  
-    function speakStep() {
-      if (!current) return show('पहले कोई सेवा चुनें।');
-      const steps = lang === 'hi' ? current.steps_hi : current.steps_en;
-      $('stepTitle').textContent = `${current.name_hi} (${stepIndex + 1}/${steps.length})`;
-      $('stepText').textContent = steps[stepIndex];
-      show(`पहला कदम: ${steps[stepIndex]}`);
+      goToSteps();
+      speakCurrentStep();
     }
   
     function nextStep() {
-      if (!current) return show('पहले कोई सेवा चुनें।');
-      if (stepIndex < current.steps_hi.length - 1) { stepIndex++; speakStep(); }
-      else show('यही आखिरी कदम था। ज़रूरी दस्तावेज़ देखने के लिए दस्तावेज़ सूची दबाएँ। ' +
-                'सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।');
+      if (!current) return show(lang === 'hi' ? 'पहले कोई सेवा चुनें।' : 'Please choose a service first.');
+      const steps = stepsFor(current);
+      if (stepIndex < steps.length - 1) {
+        stepIndex++;
+        speakCurrentStep();
+      } else {
+        renderSteps();
+        show(lang === 'hi'
+          ? 'यही आखिरी कदम था। ज़रूरी दस्तावेज़ देखने के लिए दस्तावेज़ सूची दबाएँ। सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।'
+          : 'That was the last step. Press Documents to see what you need. Check exact fees on the official portal.');
+      }
+    }
+  
+    function prevStep() {
+      if (!current) return;
+      if (stepIndex > 0) {
+        stepIndex--;
+        speakCurrentStep();
+      }
     }
   
     function showDocs() {
-      if (!current) return show('पहले कोई सेवा चुनें।');
-      const docs = lang === 'hi' ? current.docs_hi : current.docs_en;
+      if (!current) return show(lang === 'hi' ? 'पहले कोई सेवा चुनें।' : 'Please choose a service first.');
+      const docs = docsFor(current);
       const box = $('docList');
       box.innerHTML = '';
       docs.forEach(d => {
@@ -88,65 +139,69 @@
         label.append(cb, ' ', d);
         box.append(label);
       });
-      show('ज़रूरी दस्तावेज़ नीचे दिए गए हैं।');
+      const sep = lang === 'hi' ? '। ' : '. ';
+      show((lang === 'hi' ? 'ज़रूरी दस्तावेज़ ये हैं: ' : 'Required documents: ') + docs.join(sep));
     }
   
-    /* ---------- Handling typed or spoken questions ---------- */
+    /* ---------- Typed or spoken questions ---------- */
     function handleQuestion(text) {
       const best = matchService([text], services);
       if (best.service && best.score >= 2) {
-        show(`आप ${best.service.name_hi} के बारे में पूछ रहे हैं, सही है?`);
+        show(lang === 'hi'
+          ? `आप ${best.service.name_hi} के बारे में पूछ रहे हैं, सही है?`
+          : `You are asking about the ${best.service.name_en}, is that right?`);
         startService(best.service);
       } else {
-        show('माफ़ कीजिए, मुझे समझ नहीं आया। दोबारा बताएँ, या नीचे दी गई सेवा चुनें।');
+        show(lang === 'hi'
+          ? 'माफ़ कीजिए, मुझे समझ नहीं आया। दोबारा बताएँ, या सेवाएँ पेज से चुनें।'
+          : 'Sorry, I did not understand. Please try again, or choose a service from the Services page.');
       }
     }
   
     /* ---------- Microphone ---------- */
     function listen() {
+      if (synth) synth.cancel();   // the mic press stops old speech
       if (!SR) {
         $('banner').textContent = 'इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। नीचे लिखें।';
         $('banner').classList.remove('hidden');
         return;
       }
-      recognition = new SR();
-      recognition.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-      recognition.continuous = false;
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 3;
+      const rec = new SR();
+      rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
   
-      $('micBtn').textContent = 'सुन रहा हूँ...';
-      $('status').textContent = 'सुन रहा हूँ...';
+      $('micBtn').textContent = lang === 'hi' ? 'सुन रहा हूँ...' : 'Listening...';
+      $('status').textContent = lang === 'hi' ? 'सुन रहा हूँ...' : 'Listening...';
   
-      recognition.onresult = e => {
+      rec.onresult = e => {
         const alts = [];
         for (let i = 0; i < e.results[0].length; i++) alts.push(e.results[0][i].transcript);
         $('inputBox').value = alts[0];
         handleQuestion(alts[0]);
       };
-      recognition.onerror = e => {
+      rec.onerror = e => {
         $('status').textContent = e.error === 'no-speech'
           ? 'मुझे ठीक से सुनाई नहीं दिया। कृपया धीरे और साफ़ बोलिए।'
           : 'माइक्रोफ़ोन उपलब्ध नहीं है। कृपया लिखकर आगे बढ़ें।';
       };
-      recognition.onend = () => {
-        $('micBtn').textContent = 'बोलने के लिए दबाएँ';
+      rec.onend = () => {
+        $('micBtn').textContent = lang === 'hi' ? 'बोलने के लिए दबाएँ' : 'Tap to speak';
         $('status').textContent = '';
       };
-      recognition.start();
+      rec.start();
     }
   
-    /* ---------- Wire up buttons ---------- */
+    /* ---------- Buttons ---------- */
     $('micBtn').addEventListener('click', listen);
     $('sendBtn').addEventListener('click', () => {
       const v = $('inputBox').value.trim();
       if (v) handleQuestion(v);
     });
     $('nextBtn').addEventListener('click', nextStep);
-    $('prevBtn').addEventListener('click', () => {
-      if (current && stepIndex > 0) { stepIndex--; speakStep(); }
-    });
-    $('repeatBtn').addEventListener('click', speakStep);
+    $('prevBtn').addEventListener('click', prevStep);
+    $('repeatBtn').addEventListener('click', () => { if (current) speakCurrentStep(); });
     $('docsBtn').addEventListener('click', showDocs);
     $('playBtn').addEventListener('click', () => speak($('answer').textContent));
     $('pauseBtn').addEventListener('click', () => synth && synth.pause());
@@ -157,8 +212,9 @@
       stepIndex = 0;
       $('answer').textContent = '';
       $('stepText').textContent = '';
+      $('stepTitle').textContent = 'चरण';
       $('docList').innerHTML = '';
-      show('नमस्ते! आप क्या जानना चाहते हैं?');
+      show(lang === 'hi' ? 'नमस्ते! आप क्या जानना चाहते हैं?' : 'Hello! What would you like to know?');
     });
     $('langBtn').addEventListener('click', () => {
       lang = lang === 'hi' ? 'en' : 'hi';
@@ -168,6 +224,11 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && synth) synth.cancel();
     });
+  
+    /* ---------- Matcher stub (replaced by teammate's intent.js) ---------- */
+    function matchService(alts, list) {
+      return window.matchService ? window.matchService(alts, list) : { service: null, score: 0 };
+    }
   
     loadServices();
   })();

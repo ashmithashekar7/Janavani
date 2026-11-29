@@ -3,8 +3,7 @@
       "id": "birth_certificate",
       "name_hi": "जन्म प्रमाण पत्र",
       "name_en": "Birth certificate",
-      "synonyms": ["janam", "janm", "janma", "जन्म", "birth"],
-      "steps_hi": [
+      "synonyms": ["janam", "janm", "janma", "जन्म", "जनम", "birth", "pramaan", "pramaan patr", "pramaan patra", "प्रमाण पत्र"],      "steps_hi": [
         "राज्य या नगर पालिका का जन्म पंजीकरण पोर्टल खोलें",
         "पंजीकरण करें या लॉगिन करें",
         "बच्चे और माता-पिता की जानकारी भरें",
