@@ -5,6 +5,7 @@
   
     let services = [];
     let lang = 'hi';
+    let rate = parseFloat(localStorage.getItem('janavani_rate')) || 0.9;
     let current = null;
     let stepIndex = 0;
   
@@ -14,7 +15,7 @@
       synth.resume();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-      u.rate = 0.9;
+      u.rate = rate;
       synth.speak(u);
     }
   
@@ -229,6 +230,12 @@
     function matchService(alts, list) {
       return window.matchService ? window.matchService(alts, list) : { service: null, score: 0 };
     }
-  
+      /* ---------- Settings: voice speed ---------- */
+  const rateRange = $('rateRange');
+  rateRange.value = rate;
+  rateRange.addEventListener('input', e => {
+    rate = parseFloat(e.target.value);
+    localStorage.setItem('janavani_rate', rate);
+  });
     loadServices();
   })();
