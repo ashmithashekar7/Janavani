@@ -1,0 +1,115 @@
+/* Extra styles for the new features. Loaded after style.css, which stays unchanged. */
+
+/* Finish / Cancel while listening */
+.listen-controls { margin: 6px 0 10px; }
+.listen-controls button { min-height: 56px; font-weight: 700; }
+
+.mic.listening {
+  animation: janavani-pulse 1.4s ease-in-out infinite;
+  outline: 4px solid var(--accent);
+  outline-offset: 4px;
+}
+@keyframes janavani-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(11, 92, 173, 0.35); }
+  50%      { box-shadow: 0 0 0 18px rgba(242, 169, 0, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic.listening { animation: none; }
+}
+
+/* "Which one?" buttons */
+#choices { margin: 10px 0; }
+#choices button { flex: 1 1 220px; }
+
+/* Internet answer: sources */
+.sources {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.sources li {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 92, 173, 0.25);
+  word-break: break-word;
+}
+.sources .sources-title {
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sources a { color: var(--brand); font-weight: 600; }
+.sources small { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.badge.official { background: #d9f2e1; color: #0b5a2a; }
+.badge.other    { background: #ffe3b3; color: #6b3d00; }
+
+/* Translate page */
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--brand);
+  background: var(--card);
+  font: inherit;
+  color: inherit;
+}
+
+/* High-contrast mode */
+body.hc .sources li { border-color: #ffd400; }
+body.hc .sources a { color: #ffd400; }
+body.hc .badge.official,
+body.hc .badge.other { background: #000; color: #ffd400; border: 2px solid #ffd400; }
+body.hc .mic.listening { outline-color: #fff; }
+
+/* Tap-to-speak + Finish speaking, side by side (wraps under the mic on narrow phones) */
+.mic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+}
+.mic-row .mic { margin: 10px 0 16px; }
+.mic-row .listen-controls { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.mic-row .listen-controls button { margin: 0; min-width: 190px; }
+.finish:not(:disabled) { box-shadow: 0 0 0 4px var(--accent); }
+
+/* Text inputs (services search, scan query) */
+.text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--brand);
+  background: var(--card);
+  font: inherit;
+  color: inherit;
+}
+
+/* Links that look like buttons (official portal) */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.5em 1.1em;
+  margin: 0.25em;
+  border: 2px solid var(--brand);
+  border-radius: 12px;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+body.hc .btn-link { color: #ffd400; border-color: #ffd400; }
+.service-card .row button { width: auto; flex: 1 1 140px; }

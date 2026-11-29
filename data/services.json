@@ -1,26 +1,1732 @@
 [
-    {
-      "id": "birth_certificate",
-      "name_hi": "जन्म प्रमाण पत्र",
-      "name_en": "Birth certificate",
-      "synonyms": ["janam", "janm", "janma", "जन्म", "जनम", "birth", "pramaan", "pramaan patr", "pramaan patra", "प्रमाण पत्र"],      "steps_hi": [
-        "राज्य या नगर पालिका का जन्म पंजीकरण पोर्टल खोलें",
-        "पंजीकरण करें या लॉगिन करें",
-        "बच्चे और माता-पिता की जानकारी भरें",
-        "अस्पताल की जन्म रिपोर्ट अपलोड करें",
-        "फॉर्म जमा करें और आवेदन संख्या लिख लें"
-      ],
-      "steps_en": [
-        "Open the state or municipal birth registration portal",
-        "Register or log in",
-        "Fill in the child and parent details",
-        "Upload the hospital birth report",
-        "Submit the form and note the application number"
-      ],
-      "docs_hi": ["अस्पताल की जन्म रिपोर्ट", "माता-पिता का पहचान पत्र", "निवास का प्रमाण"],
-      "docs_en": ["Hospital birth report", "Parent identity proof", "Residence proof"],
-      "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
-      "fee_note_en": "Check exact fees and rules on the official portal.",
-      "portal": "https://example.gov.in/birth_certificate"
-    }
-  ]
+  {
+    "id": "birth_certificate",
+    "name_hi": "जन्म प्रमाण पत्र",
+    "name_en": "Birth certificate",
+    "synonyms": [
+      "जन्म प्रमाण पत्र",
+      "जन्म प्रमाणपत्र",
+      "जन्म",
+      "जनम",
+      "janam",
+      "janm",
+      "janma",
+      "birth",
+      "बर्थ",
+      "birth certificate",
+      "बर्थ सर्टिफिकेट",
+      "janam praman",
+      "janm praman",
+      "janam pramaan",
+      "janm pramaan",
+      "janam praman patra",
+      "janam pramaan patra",
+      "janm praman patr"
+    ],
+    "steps_hi": [
+      "राज्य या नगर पालिका का जन्म पंजीकरण पोर्टल खोलें",
+      "पंजीकरण करें या लॉगिन करें",
+      "बच्चे और माता-पिता की जानकारी भरें",
+      "अस्पताल की जन्म रिपोर्ट अपलोड करें",
+      "फॉर्म जमा करें और आवेदन संख्या लिख लें"
+    ],
+    "steps_en": [
+      "Open the state or municipal birth registration portal",
+      "Register or log in",
+      "Fill in the child and parent details",
+      "Upload the hospital birth report",
+      "Submit the form and note the application number"
+    ],
+    "docs_hi": [
+      "अस्पताल की जन्म रिपोर्ट",
+      "माता-पिता का पहचान पत्र",
+      "निवास का प्रमाण"
+    ],
+    "docs_en": [
+      "Hospital birth report",
+      "Parent identity proof",
+      "Residence proof"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://crsorgi.gov.in"
+  },
+  {
+    "id": "death_certificate",
+    "name_hi": "मृत्यु प्रमाण पत्र",
+    "name_en": "Death certificate",
+    "synonyms": [
+      "मृत्यु प्रमाण पत्र",
+      "मृत्यु प्रमाणपत्र",
+      "मृत्यु",
+      "मौत",
+      "देहांत",
+      "mrityu",
+      "mrutyu",
+      "maut",
+      "death",
+      "death certificate",
+      "डेथ",
+      "डेथ सर्टिफिकेट",
+      "mrityu praman",
+      "mrityu pramaan patra",
+      "mrityu praman patra"
+    ],
+    "steps_hi": [
+      "राज्य या नगर पालिका का मृत्यु पंजीकरण पोर्टल खोलें",
+      "पंजीकरण करें या लॉगिन करें",
+      "मृतक और आवेदक की जानकारी भरें",
+      "अस्पताल या श्मशान की रसीद और पहचान पत्र अपलोड करें",
+      "फॉर्म जमा करें, आवेदन संख्या लिखें और प्रमाण पत्र डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open the state or municipal death registration portal",
+      "Register or log in",
+      "Fill in the deceased person's and applicant's details",
+      "Upload the hospital or cremation receipt and ID proof",
+      "Submit, note the application number and download the certificate"
+    ],
+    "docs_hi": [
+      "अस्पताल की मृत्यु रिपोर्ट या श्मशान की रसीद",
+      "मृतक का पहचान पत्र",
+      "आवेदक का पहचान पत्र",
+      "निवास का प्रमाण"
+    ],
+    "docs_en": [
+      "Hospital death report or cremation receipt",
+      "Deceased person's ID",
+      "Applicant's ID",
+      "Residence proof"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://crsorgi.gov.in"
+  },
+  {
+    "id": "marriage_certificate",
+    "name_hi": "विवाह प्रमाण पत्र",
+    "name_en": "Marriage certificate",
+    "synonyms": [
+      "विवाह प्रमाण पत्र",
+      "विवाह प्रमाणपत्र",
+      "विवाह",
+      "शादी",
+      "शादी का प्रमाण पत्र",
+      "vivah",
+      "shadi",
+      "shaadi",
+      "marriage",
+      "marriage certificate",
+      "मैरिज",
+      "मैरिज सर्टिफिकेट",
+      "vivah praman patra",
+      "shadi praman patra",
+      "marriage registration"
+    ],
+    "steps_hi": [
+      "अपने राज्य का विवाह पंजीकरण पोर्टल या उप-पंजीयक कार्यालय खोजें",
+      "आवेदन फॉर्म ऑनलाइन भरें",
+      "पति-पत्नी और गवाहों की जानकारी दर्ज करें",
+      "ज़रूरी दस्तावेज़ अपलोड करें और अपॉइंटमेंट लें",
+      "तय तारीख पर दोनों गवाहों के साथ जाएँ और प्रमाण पत्र लें"
+    ],
+    "steps_en": [
+      "Find your state's marriage registration portal or the sub-registrar office",
+      "Fill in the application form online",
+      "Enter details of both spouses and the witnesses",
+      "Upload documents and book an appointment",
+      "Visit on the date with both witnesses and collect the certificate"
+    ],
+    "docs_hi": [
+      "दोनों का आयु प्रमाण",
+      "दोनों का निवास प्रमाण",
+      "विवाह की फोटो या निमंत्रण पत्र",
+      "दो गवाहों का पहचान पत्र"
+    ],
+    "docs_en": [
+      "Age proof of both",
+      "Address proof of both",
+      "Wedding photo or invitation card",
+      "ID of two witnesses"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://services.india.gov.in"
+  },
+  {
+    "id": "driving_licence",
+    "name_hi": "ड्राइविंग लाइसेंस",
+    "name_en": "Driving licence",
+    "synonyms": [
+      "ड्राइविंग लाइसेंस",
+      "ड्राइविंग लाइसेन्स",
+      "ड्राइविंग लाईसेंस",
+      "ड्राइविंग",
+      "ड्राइविंग लाइसेंस बनवाना",
+      "डीएल",
+      "driving licence",
+      "driving license",
+      "driving",
+      "dl",
+      "driving licens",
+      "permanent licence",
+      "permanent license",
+      "licence renewal",
+      "license renewal",
+      "ड्राइविंग लाइसेंस नवीनीकरण",
+      "gaadi licence",
+      "gadi license",
+      "gaadi ka license"
+    ],
+    "steps_hi": [
+      "सारथी परिवहन पोर्टल खोलें और अपना राज्य चुनें",
+      "“Apply for Driving Licence” चुनें और फॉर्म भरें",
+      "फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें",
+      "शुल्क ऑनलाइन भरें और ड्राइविंग टेस्ट की तारीख लें",
+      "तय तारीख पर RTO जाकर टेस्ट दें और लाइसेंस डाक से पाएँ"
+    ],
+    "steps_en": [
+      "Open the Sarathi Parivahan portal and select your state",
+      "Choose “Apply for Driving Licence” and fill the form",
+      "Upload your photo, signature and documents",
+      "Pay the fee online and book the driving test slot",
+      "Take the test at the RTO and receive the licence by post"
+    ],
+    "docs_hi": [
+      "लर्नर लाइसेंस (कम से कम 30 दिन पुराना)",
+      "आयु प्रमाण",
+      "निवास का प्रमाण",
+      "पासपोर्ट साइज़ फोटो",
+      "मेडिकल फॉर्म (ज़रूरत हो तो)"
+    ],
+    "docs_en": [
+      "Learner's licence (at least 30 days old)",
+      "Age proof",
+      "Address proof",
+      "Passport-size photo",
+      "Medical form (if required)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://sarathi.parivahan.gov.in"
+  },
+  {
+    "id": "learner_licence",
+    "name_hi": "लर्नर लाइसेंस",
+    "name_en": "Learner's licence",
+    "synonyms": [
+      "लर्नर लाइसेंस",
+      "लर्नर लाइसेन्स",
+      "लर्नर",
+      "लाइसेंस लर्नर",
+      "learner licence",
+      "learner license",
+      "learner",
+      "learning licence",
+      "learning license",
+      "ll",
+      "लर्निंग लाइसेंस",
+      "लर्निंग",
+      "learner permit",
+      "ll test"
+    ],
+    "steps_hi": [
+      "सारथी परिवहन पोर्टल खोलें और अपना राज्य चुनें",
+      "“Apply for Learner Licence” चुनें",
+      "आधार से ई-केवाईसी करें और फॉर्म भरें",
+      "फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें",
+      "शुल्क भरें और ऑनलाइन टेस्ट की तारीख चुनकर टेस्ट दें"
+    ],
+    "steps_en": [
+      "Open the Sarathi Parivahan portal and select your state",
+      "Choose “Apply for Learner Licence”",
+      "Do Aadhaar e-KYC and fill the form",
+      "Upload your photo, signature and documents",
+      "Pay the fee, pick a slot and take the online test"
+    ],
+    "docs_hi": [
+      "आयु प्रमाण",
+      "निवास का प्रमाण",
+      "पासपोर्ट साइज़ फोटो",
+      "आधार कार्ड"
+    ],
+    "docs_en": [
+      "Age proof",
+      "Address proof",
+      "Passport-size photo",
+      "Aadhaar card"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://sarathi.parivahan.gov.in"
+  },
+  {
+    "id": "vehicle_rc",
+    "name_hi": "वाहन पंजीकरण (RC)",
+    "name_en": "Vehicle registration (RC)",
+    "synonyms": [
+      "वाहन पंजीकरण",
+      "वाहन रजिस्ट्रेशन",
+      "गाड़ी का रजिस्ट्रेशन",
+      "आरसी",
+      "आरसी बुक",
+      "vehicle registration",
+      "vehicle rc",
+      "rc",
+      "rc book",
+      "registration certificate",
+      "gaadi registration",
+      "gadi registration",
+      "vahan",
+      "वाहन",
+      "vehicle transfer",
+      "गाड़ी ट्रांसफर"
+    ],
+    "steps_hi": [
+      "वाहन परिवहन पोर्टल (Vahan) खोलें और अपना राज्य चुनें",
+      "नया पंजीकरण, ट्रांसफर या डुप्लीकेट RC चुनें",
+      "वाहन और मालिक की जानकारी भरें",
+      "दस्तावेज़ अपलोड करें और शुल्क ऑनलाइन भरें",
+      "ज़रूरत हो तो RTO में वाहन जाँच कराएँ और RC प्राप्त करें"
+    ],
+    "steps_en": [
+      "Open the Vahan Parivahan portal and select your state",
+      "Choose new registration, transfer or duplicate RC",
+      "Fill in the vehicle and owner details",
+      "Upload documents and pay the fee online",
+      "Get the vehicle inspected at the RTO if needed and receive the RC"
+    ],
+    "docs_hi": [
+      "डीलर का इनवॉइस और फॉर्म 21",
+      "बीमा पॉलिसी",
+      "पहचान और निवास का प्रमाण",
+      "पासपोर्ट साइज़ फोटो"
+    ],
+    "docs_en": [
+      "Dealer invoice and Form 21",
+      "Insurance policy",
+      "ID and address proof",
+      "Passport-size photo"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://vahan.parivahan.gov.in"
+  },
+  {
+    "id": "traffic_challan",
+    "name_hi": "ट्रैफिक चालान भुगतान",
+    "name_en": "Traffic challan payment",
+    "synonyms": [
+      "ट्रैफिक चालान",
+      "चालान",
+      "चालान भरना",
+      "चलान",
+      "challan",
+      "traffic challan",
+      "e challan",
+      "echallan",
+      "traffic fine",
+      "चालान भुगतान",
+      "challan payment",
+      "challan check"
+    ],
+    "steps_hi": [
+      "ई-चालान पोर्टल खोलें",
+      "“Check Challan Status” चुनें",
+      "चालान नंबर, गाड़ी नंबर या लाइसेंस नंबर डालें",
+      "चालान की रकम जाँचें",
+      "“Pay Now” दबाकर ऑनलाइन भुगतान करें और रसीद सहेजें"
+    ],
+    "steps_en": [
+      "Open the e-Challan portal",
+      "Choose “Check Challan Status”",
+      "Enter the challan number, vehicle number or licence number",
+      "Check the challan amount",
+      "Press “Pay Now”, pay online and save the receipt"
+    ],
+    "docs_hi": [
+      "चालान नंबर",
+      "गाड़ी का नंबर",
+      "ऑनलाइन भुगतान का साधन"
+    ],
+    "docs_en": [
+      "Challan number",
+      "Vehicle number",
+      "A way to pay online"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://echallan.parivahan.gov.in"
+  },
+  {
+    "id": "aadhaar",
+    "name_hi": "आधार कार्ड",
+    "name_en": "Aadhaar card",
+    "synonyms": [
+      "आधार कार्ड",
+      "आधार",
+      "आधार अपडेट",
+      "आधार कार्ड अपडेट",
+      "aadhaar",
+      "aadhar",
+      "adhaar",
+      "adhar",
+      "aadhaar card",
+      "aadhar card",
+      "आधार नामांकन",
+      "aadhaar update",
+      "aadhaar enrolment",
+      "aadhaar correction",
+      "uidai",
+      "आधार में सुधार",
+      "aadhaar download",
+      "आधार डाउनलोड",
+      "e aadhaar"
+    ],
+    "steps_hi": [
+      "UIDAI की आधिकारिक वेबसाइट या mAadhaar ऐप खोलें",
+      "अपडेट के लिए आधार नंबर डालें और OTP से लॉगिन करें",
+      "जो जानकारी बदलनी है उसे चुनें और सही जानकारी भरें",
+      "सहायक दस्तावेज़ अपलोड करें और शुल्क दें",
+      "अपडेट रिक्वेस्ट नंबर (URN) लिखें। नए नामांकन या बायोमेट्रिक के लिए आधार केंद्र जाएँ"
+    ],
+    "steps_en": [
+      "Open the official UIDAI website or the mAadhaar app",
+      "Enter your Aadhaar number and log in with OTP",
+      "Select what to change and enter the correct details",
+      "Upload supporting documents and pay the fee",
+      "Note the Update Request Number (URN). For new enrolment or biometrics, visit an Aadhaar centre"
+    ],
+    "docs_hi": [
+      "पहचान का प्रमाण",
+      "पते का प्रमाण",
+      "जन्म तिथि का प्रमाण (नाम या जन्म तिथि बदलने पर)",
+      "आधार से जुड़ा मोबाइल नंबर"
+    ],
+    "docs_en": [
+      "Proof of identity",
+      "Proof of address",
+      "Date of birth proof (for name or DOB change)",
+      "Mobile number linked to Aadhaar"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://uidai.gov.in"
+  },
+  {
+    "id": "pan_card",
+    "name_hi": "पैन कार्ड",
+    "name_en": "PAN card",
+    "synonyms": [
+      "पैन कार्ड",
+      "पैन",
+      "पैनकार्ड",
+      "pan",
+      "pan card",
+      "pancard",
+      "e pan",
+      "epan",
+      "new pan",
+      "pan apply",
+      "permanent account number",
+      "पैन कार्ड बनवाना",
+      "पैन आवेदन",
+      "pan correction",
+      "pan reprint"
+    ],
+    "steps_hi": [
+      "आयकर विभाग या NSDL/UTIITSL की आधिकारिक पैन सेवा खोलें",
+      "नया पैन (फॉर्म 49A) या ई-पैन चुनें",
+      "नाम, जन्म तिथि, पता और आधार नंबर भरें",
+      "दस्तावेज़ या ई-केवाईसी करें और शुल्क ऑनलाइन दें",
+      "आवेदन की पावती संख्या लिखें और स्थिति देखते रहें"
+    ],
+    "steps_en": [
+      "Open the official PAN service of the Income Tax Department or NSDL/UTIITSL",
+      "Choose new PAN (Form 49A) or e-PAN",
+      "Enter name, date of birth, address and Aadhaar number",
+      "Complete e-KYC or upload documents and pay the fee online",
+      "Note the acknowledgement number and track the status"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "जन्म तिथि का प्रमाण",
+      "पते का प्रमाण",
+      "पासपोर्ट साइज़ फोटो"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Date of birth proof",
+      "Address proof",
+      "Passport-size photo"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.incometax.gov.in"
+  },
+  {
+    "id": "pan_aadhaar_link",
+    "name_hi": "पैन-आधार लिंक",
+    "name_en": "PAN-Aadhaar linking",
+    "synonyms": [
+      "पैन आधार लिंक",
+      "पैन आधार लिंक करना",
+      "पैन को आधार से जोड़ना",
+      "आधार पैन लिंक",
+      "pan aadhaar link",
+      "pan aadhar link",
+      "link pan with aadhaar",
+      "link pan aadhaar",
+      "aadhaar pan link",
+      "pan linking",
+      "pan aadhaar linking",
+      "aadhaar link status"
+    ],
+    "steps_hi": [
+      "आयकर ई-फाइलिंग पोर्टल खोलें",
+      "“Link Aadhaar” सेवा चुनें",
+      "पैन और आधार नंबर तथा आधार के अनुसार नाम भरें",
+      "ज़रूरी शुल्क ऑनलाइन भरें",
+      "OTP से पुष्टि करें और लिंक की स्थिति जाँचें"
+    ],
+    "steps_en": [
+      "Open the Income Tax e-filing portal",
+      "Choose the “Link Aadhaar” service",
+      "Enter PAN, Aadhaar number and the name as on Aadhaar",
+      "Pay the required fee online",
+      "Verify with OTP and check the linking status"
+    ],
+    "docs_hi": [
+      "पैन नंबर",
+      "आधार नंबर",
+      "आधार से जुड़ा मोबाइल नंबर"
+    ],
+    "docs_en": [
+      "PAN number",
+      "Aadhaar number",
+      "Mobile number linked to Aadhaar"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.incometax.gov.in"
+  },
+  {
+    "id": "voter_id",
+    "name_hi": "वोटर आईडी कार्ड",
+    "name_en": "Voter ID card",
+    "synonyms": [
+      "वोटर आईडी",
+      "वोटर आई डी",
+      "वोटर कार्ड",
+      "मतदाता पहचान पत्र",
+      "मतदाता कार्ड",
+      "मतदाता",
+      "वोटर",
+      "voter id",
+      "voter card",
+      "voter",
+      "epic",
+      "election card",
+      "voter registration",
+      "मतदाता पंजीकरण",
+      "voter id apply",
+      "new voter",
+      "voter list",
+      "मतदाता सूची"
+    ],
+    "steps_hi": [
+      "चुनाव आयोग का वोटर सर्विस पोर्टल या Voter Helpline ऐप खोलें",
+      "लॉगिन करें और नया पंजीकरण (फॉर्म 6) चुनें",
+      "नाम, पता और जन्म तिथि की जानकारी भरें",
+      "फोटो और दस्तावेज़ अपलोड करें",
+      "जमा करें, संदर्भ संख्या लिखें और स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the Election Commission Voter Service Portal or the Voter Helpline app",
+      "Log in and choose new registration (Form 6)",
+      "Enter your name, address and date of birth",
+      "Upload your photo and documents",
+      "Submit, note the reference number and track the status"
+    ],
+    "docs_hi": [
+      "आयु प्रमाण",
+      "निवास का प्रमाण",
+      "पासपोर्ट साइज़ फोटो",
+      "आधार कार्ड (वैकल्पिक)"
+    ],
+    "docs_en": [
+      "Age proof",
+      "Address proof",
+      "Passport-size photo",
+      "Aadhaar card (optional)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://voters.eci.gov.in"
+  },
+  {
+    "id": "passport",
+    "name_hi": "पासपोर्ट",
+    "name_en": "Passport",
+    "synonyms": [
+      "पासपोर्ट",
+      "पासपोर्ट बनवाना",
+      "पासपोर्ट आवेदन",
+      "पासपोर्ट नवीनीकरण",
+      "passport",
+      "passport apply",
+      "passport renewal",
+      "passport seva",
+      "पासपोर्ट सेवा",
+      "new passport",
+      "passport reissue"
+    ],
+    "steps_hi": [
+      "पासपोर्ट सेवा पोर्टल पर रजिस्टर करें और लॉगिन करें",
+      "नया या पुनः जारी पासपोर्ट का फॉर्म ऑनलाइन भरें",
+      "शुल्क ऑनलाइन भरें",
+      "पासपोर्ट सेवा केंद्र में अपॉइंटमेंट बुक करें",
+      "मूल दस्तावेज़ लेकर केंद्र जाएँ। उसके बाद पुलिस सत्यापन होगा"
+    ],
+    "steps_en": [
+      "Register and log in on the Passport Seva portal",
+      "Fill the new or re-issue passport form online",
+      "Pay the fee online",
+      "Book an appointment at a Passport Seva Kendra",
+      "Visit the centre with original documents. Police verification follows"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "जन्म तिथि का प्रमाण",
+      "पते का प्रमाण",
+      "पुराना पासपोर्ट (नवीनीकरण पर)"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Date of birth proof",
+      "Address proof",
+      "Old passport (for renewal)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.passportindia.gov.in"
+  },
+  {
+    "id": "police_clearance",
+    "name_hi": "पुलिस क्लीयरेंस सर्टिफिकेट",
+    "name_en": "Police clearance certificate",
+    "synonyms": [
+      "पुलिस क्लीयरेंस",
+      "पुलिस क्लियरेंस",
+      "पुलिस सत्यापन",
+      "पुलिस वेरिफिकेशन",
+      "चरित्र प्रमाण पत्र",
+      "police clearance",
+      "police clearance certificate",
+      "pcc",
+      "police verification",
+      "character certificate"
+    ],
+    "steps_hi": [
+      "पासपोर्ट सेवा पोर्टल पर लॉगिन करें",
+      "“Apply for Police Clearance Certificate” चुनें",
+      "फॉर्म भरें और शुल्क ऑनलाइन दें",
+      "अपॉइंटमेंट बुक करें",
+      "मूल दस्तावेज़ लेकर पासपोर्ट सेवा केंद्र जाएँ"
+    ],
+    "steps_en": [
+      "Log in to the Passport Seva portal",
+      "Choose “Apply for Police Clearance Certificate”",
+      "Fill the form and pay the fee online",
+      "Book an appointment",
+      "Visit the Passport Seva Kendra with original documents"
+    ],
+    "docs_hi": [
+      "पासपोर्ट की कॉपी",
+      "आधार कार्ड",
+      "पते का प्रमाण"
+    ],
+    "docs_en": [
+      "Copy of passport",
+      "Aadhaar card",
+      "Address proof"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.passportindia.gov.in"
+  },
+  {
+    "id": "ration_card",
+    "name_hi": "राशन कार्ड",
+    "name_en": "Ration card",
+    "synonyms": [
+      "राशन कार्ड",
+      "राशन",
+      "राशनकार्ड",
+      "ration",
+      "ration card",
+      "rashan",
+      "rashan card",
+      "ration card apply",
+      "राशन कार्ड आवेदन",
+      "nfsa",
+      "खाद्य सुरक्षा कार्ड",
+      "ration card correction",
+      "ration card name add"
+    ],
+    "steps_hi": [
+      "अपने राज्य के खाद्य एवं आपूर्ति विभाग का पोर्टल खोलें",
+      "नया राशन कार्ड या नाम जोड़ना चुनें",
+      "परिवार के सभी सदस्यों की जानकारी भरें",
+      "आधार और अन्य दस्तावेज़ अपलोड करें",
+      "जमा करें, आवेदन संख्या लिखें और स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open your state's Food and Civil Supplies portal",
+      "Choose new ration card or add a member",
+      "Enter details of all family members",
+      "Upload Aadhaar and other documents",
+      "Submit, note the application number and track the status"
+    ],
+    "docs_hi": [
+      "परिवार के सभी सदस्यों का आधार",
+      "निवास का प्रमाण",
+      "आय का प्रमाण",
+      "पासपोर्ट साइज़ फोटो"
+    ],
+    "docs_en": [
+      "Aadhaar of all family members",
+      "Residence proof",
+      "Income proof",
+      "Passport-size photo"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://nfsa.gov.in"
+  },
+  {
+    "id": "income_certificate",
+    "name_hi": "आय प्रमाण पत्र",
+    "name_en": "Income certificate",
+    "synonyms": [
+      "आय प्रमाण पत्र",
+      "आय प्रमाणपत्र",
+      "आमदनी प्रमाण पत्र",
+      "आय",
+      "income",
+      "income certificate",
+      "आय सर्टिफिकेट",
+      "income proof certificate",
+      "aay praman",
+      "aay pramaan patra",
+      "aay praman patra",
+      "income certificate apply"
+    ],
+    "steps_hi": [
+      "अपने राज्य का ई-डिस्ट्रिक्ट या सेवा पोर्टल खोलें",
+      "रजिस्टर करें या लॉगिन करें",
+      "आय प्रमाण पत्र सेवा चुनें और फॉर्म भरें",
+      "आय और पहचान के दस्तावेज़ अपलोड करें",
+      "जमा करें और जाँच के बाद प्रमाण पत्र डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open your state's e-District or service portal",
+      "Register or log in",
+      "Choose the income certificate service and fill the form",
+      "Upload income and ID documents",
+      "Submit and download the certificate after verification"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "राशन कार्ड",
+      "वेतन पर्ची या आय का स्व-घोषणा पत्र",
+      "निवास का प्रमाण"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Ration card",
+      "Salary slip or self-declaration of income",
+      "Residence proof"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://serviceonline.gov.in"
+  },
+  {
+    "id": "caste_certificate",
+    "name_hi": "जाति प्रमाण पत्र",
+    "name_en": "Caste certificate",
+    "synonyms": [
+      "जाति प्रमाण पत्र",
+      "जाति प्रमाणपत्र",
+      "जाति",
+      "caste",
+      "caste certificate",
+      "कास्ट",
+      "कास्ट सर्टिफिकेट",
+      "jati praman",
+      "jaati praman patra",
+      "jati praman patra",
+      "sc st obc certificate",
+      "obc certificate",
+      "जाति सर्टिफिकेट"
+    ],
+    "steps_hi": [
+      "अपने राज्य का ई-डिस्ट्रिक्ट या सेवा पोर्टल खोलें",
+      "रजिस्टर करें या लॉगिन करें",
+      "जाति प्रमाण पत्र सेवा चुनें और फॉर्म भरें",
+      "पिता या परिवार के जाति प्रमाण और पहचान के दस्तावेज़ अपलोड करें",
+      "जमा करें और जाँच के बाद प्रमाण पत्र डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open your state's e-District or service portal",
+      "Register or log in",
+      "Choose the caste certificate service and fill the form",
+      "Upload the family's caste proof and ID documents",
+      "Submit and download the certificate after verification"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पिता या परिवार का जाति प्रमाण",
+      "निवास का प्रमाण",
+      "स्व-घोषणा पत्र"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Father's or family's caste proof",
+      "Residence proof",
+      "Self-declaration"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://serviceonline.gov.in"
+  },
+  {
+    "id": "domicile_certificate",
+    "name_hi": "निवास प्रमाण पत्र",
+    "name_en": "Domicile certificate",
+    "synonyms": [
+      "निवास प्रमाण पत्र",
+      "निवास प्रमाणपत्र",
+      "मूल निवास",
+      "मूल निवास प्रमाण पत्र",
+      "निवास",
+      "डोमिसाइल",
+      "domicile",
+      "domicile certificate",
+      "residence certificate",
+      "residential certificate",
+      "niwas praman",
+      "niwas praman patra",
+      "mool niwas",
+      "डोमिसाइल सर्टिफिकेट"
+    ],
+    "steps_hi": [
+      "अपने राज्य का ई-डिस्ट्रिक्ट या सेवा पोर्टल खोलें",
+      "रजिस्टर करें या लॉगिन करें",
+      "निवास प्रमाण पत्र सेवा चुनें और फॉर्म भरें",
+      "पते और पहचान के दस्तावेज़ अपलोड करें",
+      "जमा करें और जाँच के बाद प्रमाण पत्र डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open your state's e-District or service portal",
+      "Register or log in",
+      "Choose the domicile certificate service and fill the form",
+      "Upload address and ID documents",
+      "Submit and download the certificate after verification"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "बिजली बिल या राशन कार्ड",
+      "स्कूल का प्रमाण पत्र",
+      "स्व-घोषणा पत्र"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Electricity bill or ration card",
+      "School certificate",
+      "Self-declaration"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://serviceonline.gov.in"
+  },
+  {
+    "id": "disability_certificate",
+    "name_hi": "दिव्यांगता प्रमाण पत्र (UDID)",
+    "name_en": "Disability certificate (UDID)",
+    "synonyms": [
+      "दिव्यांग प्रमाण पत्र",
+      "दिव्यांगता प्रमाण पत्र",
+      "विकलांग प्रमाण पत्र",
+      "दिव्यांग",
+      "विकलांगता",
+      "यूडीआईडी",
+      "udid",
+      "disability",
+      "disability certificate",
+      "divyang",
+      "divyang praman patra",
+      "handicap certificate",
+      "swavlamban card",
+      "दिव्यांग कार्ड"
+    ],
+    "steps_hi": [
+      "स्वावलंबन (UDID) पोर्टल खोलें",
+      "“Apply for Disability Certificate/UDID Card” चुनें",
+      "व्यक्तिगत और दिव्यांगता की जानकारी भरें",
+      "फोटो, हस्ताक्षर और दस्तावेज़ अपलोड करें",
+      "मेडिकल जाँच की तारीख पर अस्पताल जाएँ और कार्ड की स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the Swavlamban (UDID) portal",
+      "Choose “Apply for Disability Certificate/UDID Card”",
+      "Fill in personal and disability details",
+      "Upload photo, signature and documents",
+      "Attend the medical assessment on the given date and track the card status"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पासपोर्ट साइज़ फोटो",
+      "निवास का प्रमाण",
+      "पुराना मेडिकल रिकॉर्ड (हो तो)"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Passport-size photo",
+      "Address proof",
+      "Earlier medical records (if any)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.swavlambancard.gov.in"
+  },
+  {
+    "id": "ayushman_bharat",
+    "name_hi": "आयुष्मान भारत कार्ड",
+    "name_en": "Ayushman Bharat card",
+    "synonyms": [
+      "आयुष्मान भारत",
+      "आयुष्मान कार्ड",
+      "आयुष्मान",
+      "आयुष्मान भारत कार्ड",
+      "ayushman",
+      "ayushman bharat",
+      "ayushman card",
+      "ayushmaan",
+      "pmjay",
+      "pm jay",
+      "golden card",
+      "गोल्डन कार्ड",
+      "आयुष्मान कार्ड बनवाना",
+      "health insurance card",
+      "ayushman card download"
+    ],
+    "steps_hi": [
+      "PM-JAY पोर्टल या आयुष्मान ऐप खोलें",
+      "“Am I Eligible” में मोबाइल नंबर या राशन कार्ड नंबर से पात्रता जाँचें",
+      "पात्र हों तो आधार से ई-केवाईसी करें",
+      "परिवार के सदस्यों को चुनें और फोटो लें",
+      "कार्ड डाउनलोड करें या नज़दीकी आयुष्मान मित्र या CSC केंद्र से बनवाएँ"
+    ],
+    "steps_en": [
+      "Open the PM-JAY portal or the Ayushman app",
+      "Check eligibility under “Am I Eligible” with your mobile or ration card number",
+      "If eligible, complete Aadhaar e-KYC",
+      "Select family members and capture photos",
+      "Download the card or get it made at a nearby Ayushman Mitra or CSC centre"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "राशन कार्ड",
+      "आधार से जुड़ा मोबाइल नंबर"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Ration card",
+      "Mobile number linked to Aadhaar"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://pmjay.gov.in"
+  },
+  {
+    "id": "pm_kisan",
+    "name_hi": "पीएम किसान सम्मान निधि",
+    "name_en": "PM-Kisan Samman Nidhi",
+    "synonyms": [
+      "पीएम किसान",
+      "पी एम किसान",
+      "प्रधानमंत्री किसान",
+      "किसान सम्मान निधि",
+      "किसान सम्मान",
+      "किसान योजना",
+      "pm kisan",
+      "pmkisan",
+      "kisan",
+      "kisan samman nidhi",
+      "pm kisan registration",
+      "pm kisan status",
+      "किसान",
+      "farmer scheme",
+      "किसान किस्त"
+    ],
+    "steps_hi": [
+      "पीएम किसान पोर्टल खोलें",
+      "“Farmers Corner” में “New Farmer Registration” चुनें",
+      "आधार नंबर, राज्य और मोबाइल नंबर भरें",
+      "ज़मीन और बैंक खाते की जानकारी भरें",
+      "ई-केवाईसी पूरी करें और “Know Your Status” से स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the PM-Kisan portal",
+      "Under “Farmers Corner” choose “New Farmer Registration”",
+      "Enter Aadhaar number, state and mobile number",
+      "Fill in land and bank account details",
+      "Complete e-KYC and check “Know Your Status”"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "ज़मीन के कागज़ात",
+      "बैंक पासबुक",
+      "मोबाइल नंबर"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Land records",
+      "Bank passbook",
+      "Mobile number"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://pmkisan.gov.in"
+  },
+  {
+    "id": "old_age_pension",
+    "name_hi": "वृद्धावस्था पेंशन",
+    "name_en": "Old age pension",
+    "synonyms": [
+      "वृद्धावस्था पेंशन",
+      "वृद्ध पेंशन",
+      "बुढ़ापा पेंशन",
+      "पेंशन",
+      "विधवा पेंशन",
+      "pension",
+      "old age pension",
+      "vridha pension",
+      "vridhavastha pension",
+      "budhapa pension",
+      "nsap",
+      "widow pension",
+      "senior citizen pension",
+      "social pension"
+    ],
+    "steps_hi": [
+      "अपने राज्य का समाज कल्याण या पेंशन पोर्टल खोलें",
+      "वृद्धावस्था पेंशन योजना चुनें और रजिस्टर करें",
+      "आवेदक की जानकारी और बैंक खाता भरें",
+      "आयु, आय और पहचान के दस्तावेज़ अपलोड करें",
+      "जमा करें, आवेदन संख्या लिखें और स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open your state's social welfare or pension portal",
+      "Choose the old age pension scheme and register",
+      "Enter applicant and bank account details",
+      "Upload age, income and ID documents",
+      "Submit, note the application number and track the status"
+    ],
+    "docs_hi": [
+      "आयु प्रमाण",
+      "आधार कार्ड",
+      "बैंक पासबुक",
+      "आय प्रमाण",
+      "पासपोर्ट साइज़ फोटो"
+    ],
+    "docs_en": [
+      "Age proof",
+      "Aadhaar card",
+      "Bank passbook",
+      "Income proof",
+      "Passport-size photo"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://nsap.nic.in"
+  },
+  {
+    "id": "scholarship",
+    "name_hi": "छात्रवृत्ति (स्कॉलरशिप)",
+    "name_en": "Scholarship",
+    "synonyms": [
+      "छात्रवृत्ति",
+      "स्कॉलरशिप",
+      "वजीफा",
+      "छात्र वृत्ति",
+      "scholarship",
+      "scholarships",
+      "nsp",
+      "national scholarship",
+      "scholarship apply",
+      "chhatravritti",
+      "chhatravrutti",
+      "student scholarship"
+    ],
+    "steps_hi": [
+      "राष्ट्रीय स्कॉलरशिप पोर्टल (NSP) खोलें",
+      "“New Registration” से रजिस्टर करें और लॉगिन करें",
+      "अपने लिए उपयुक्त स्कॉलरशिप चुनें",
+      "फॉर्म भरें और दस्तावेज़ अपलोड करें",
+      "जमा करें। स्कूल या कॉलेज से सत्यापन के बाद स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the National Scholarship Portal (NSP)",
+      "Register with “New Registration” and log in",
+      "Pick the scholarship that suits you",
+      "Fill in the form and upload documents",
+      "Submit. Track the status after your school or college verifies it"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पिछली कक्षा की मार्कशीट",
+      "आय प्रमाण पत्र",
+      "बैंक पासबुक",
+      "जाति प्रमाण पत्र (ज़रूरत हो तो)"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Previous class marksheet",
+      "Income certificate",
+      "Bank passbook",
+      "Caste certificate (if needed)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://scholarships.gov.in"
+  },
+  {
+    "id": "epf_pf",
+    "name_hi": "पीएफ (EPF) निकासी और बैलेंस",
+    "name_en": "EPF / PF withdrawal and balance",
+    "synonyms": [
+      "पीएफ",
+      "पी एफ",
+      "भविष्य निधि",
+      "पीएफ निकासी",
+      "पीएफ बैलेंस",
+      "ईपीएफ",
+      "pf",
+      "epf",
+      "epfo",
+      "pf balance",
+      "pf withdrawal",
+      "provident fund",
+      "uan",
+      "यूएएन",
+      "pf claim",
+      "pf nikasi"
+    ],
+    "steps_hi": [
+      "EPFO का मेंबर पोर्टल खोलें",
+      "UAN और पासवर्ड से लॉगिन करें",
+      "“Online Services” में “Claim” चुनें",
+      "बैंक खाते की पुष्टि करें और क्लेम का प्रकार चुनें",
+      "OTP से जमा करें और क्लेम की स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the EPFO member portal",
+      "Log in with your UAN and password",
+      "Under “Online Services” choose “Claim”",
+      "Verify your bank account and choose the claim type",
+      "Submit with OTP and track the claim status"
+    ],
+    "docs_hi": [
+      "UAN नंबर",
+      "आधार से जुड़ा मोबाइल नंबर",
+      "बैंक खाता (KYC पूरी)",
+      "रद्द किया हुआ चेक (ज़रूरत हो तो)"
+    ],
+    "docs_en": [
+      "UAN number",
+      "Mobile number linked to Aadhaar",
+      "Bank account (KYC done)",
+      "Cancelled cheque (if needed)"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.epfindia.gov.in"
+  },
+  {
+    "id": "digilocker",
+    "name_hi": "डिजिलॉकर",
+    "name_en": "DigiLocker",
+    "synonyms": [
+      "डिजिलॉकर",
+      "डिजी लॉकर",
+      "डिजिटल लॉकर",
+      "digilocker",
+      "digi locker",
+      "digital locker",
+      "digilocker account",
+      "digilocker documents",
+      "digilocker download"
+    ],
+    "steps_hi": [
+      "डिजिलॉकर ऐप या वेबसाइट खोलें",
+      "“Sign Up” दबाएँ और मोबाइल नंबर डालें",
+      "OTP से पुष्टि करें और सुरक्षित पिन बनाएँ",
+      "आधार जोड़ें ताकि सरकारी दस्तावेज़ मिल सकें",
+      "“Issued Documents” से अपने दस्तावेज़ डाउनलोड या साझा करें"
+    ],
+    "steps_en": [
+      "Open the DigiLocker app or website",
+      "Press “Sign Up” and enter your mobile number",
+      "Verify with OTP and create a secure PIN",
+      "Link Aadhaar so government documents can be fetched",
+      "Download or share your documents from “Issued Documents”"
+    ],
+    "docs_hi": [
+      "मोबाइल नंबर",
+      "आधार नंबर"
+    ],
+    "docs_en": [
+      "Mobile number",
+      "Aadhaar number"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.digilocker.gov.in"
+  },
+  {
+    "id": "lpg_ujjwala",
+    "name_hi": "उज्ज्वला गैस कनेक्शन",
+    "name_en": "Ujjwala LPG connection",
+    "synonyms": [
+      "उज्ज्वला",
+      "उज्जवला",
+      "उज्ज्वला योजना",
+      "गैस कनेक्शन",
+      "रसोई गैस",
+      "एलपीजी",
+      "ujjwala",
+      "ujjwala yojana",
+      "lpg",
+      "gas connection",
+      "lpg connection",
+      "pmuy",
+      "gas cylinder connection",
+      "ujwala"
+    ],
+    "steps_hi": [
+      "उज्ज्वला योजना का पोर्टल खोलें",
+      "“Apply for New Ujjwala 2.0 Connection” चुनें",
+      "अपनी पसंद की गैस कंपनी और वितरक चुनें",
+      "आवेदक और परिवार की जानकारी भरें",
+      "ई-केवाईसी और दस्तावेज़ अपलोड करके जमा करें"
+    ],
+    "steps_en": [
+      "Open the Ujjwala Yojana portal",
+      "Choose “Apply for New Ujjwala 2.0 Connection”",
+      "Pick your preferred gas company and distributor",
+      "Fill in applicant and family details",
+      "Complete e-KYC, upload documents and submit"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "राशन कार्ड",
+      "बैंक पासबुक",
+      "पासपोर्ट साइज़ फोटो"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Ration card",
+      "Bank passbook",
+      "Passport-size photo"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.pmuy.gov.in"
+  },
+  {
+    "id": "mgnrega_job_card",
+    "name_hi": "मनरेगा जॉब कार्ड",
+    "name_en": "MGNREGA job card",
+    "synonyms": [
+      "मनरेगा",
+      "जॉब कार्ड",
+      "मनरेगा जॉब कार्ड",
+      "रोजगार गारंटी",
+      "नरेगा",
+      "mgnrega",
+      "mnrega",
+      "nrega",
+      "job card",
+      "rozgar guarantee",
+      "manrega",
+      "manrega job card",
+      "narega"
+    ],
+    "steps_hi": [
+      "अपनी ग्राम पंचायत में आवेदन करें या नरेगा पोर्टल खोलें",
+      "परिवार के वयस्क सदस्यों की जानकारी दें",
+      "फोटो और पहचान के दस्तावेज़ दें",
+      "पंचायत से जाँच के बाद जॉब कार्ड मिलता है",
+      "पोर्टल पर अपने राज्य और पंचायत से जॉब कार्ड की सूची देखें"
+    ],
+    "steps_en": [
+      "Apply at your Gram Panchayat or open the NREGA portal",
+      "Give details of the adult family members",
+      "Provide photos and ID documents",
+      "The Panchayat verifies and issues the job card",
+      "Check the job card list on the portal by your state and panchayat"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "निवास का प्रमाण",
+      "पासपोर्ट साइज़ फोटो",
+      "बैंक खाता विवरण"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Residence proof",
+      "Passport-size photo",
+      "Bank account details"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://nrega.nic.in"
+  },
+  {
+    "id": "pm_awas",
+    "name_hi": "प्रधानमंत्री आवास योजना",
+    "name_en": "PM Awas Yojana (housing)",
+    "synonyms": [
+      "प्रधानमंत्री आवास",
+      "पीएम आवास",
+      "आवास योजना",
+      "आवास",
+      "pm awas",
+      "pmay",
+      "awas yojana",
+      "pradhan mantri awas",
+      "housing scheme",
+      "pm awas yojana",
+      "ghar yojana",
+      "घर योजना"
+    ],
+    "steps_hi": [
+      "PMAY पोर्टल खोलें",
+      "शहरी या ग्रामीण योजना चुनें",
+      "आधार नंबर डालकर पात्रता जाँचें",
+      "फॉर्म में परिवार, आय और बैंक की जानकारी भरें",
+      "जमा करें और आवेदन की स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the PMAY portal",
+      "Choose the urban or rural scheme",
+      "Enter your Aadhaar number and check eligibility",
+      "Fill in family, income and bank details in the form",
+      "Submit and track the application status"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "आय प्रमाण पत्र",
+      "बैंक पासबुक",
+      "ज़मीन या निवास का प्रमाण"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Income certificate",
+      "Bank passbook",
+      "Land or residence proof"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://pmaymis.gov.in"
+  },
+  {
+    "id": "jan_dhan",
+    "name_hi": "जन धन बैंक खाता",
+    "name_en": "Jan Dhan bank account",
+    "synonyms": [
+      "जन धन",
+      "जनधन",
+      "जन धन खाता",
+      "जन धन योजना",
+      "जीरो बैलेंस खाता",
+      "jan dhan",
+      "jandhan",
+      "pmjdy",
+      "jan dhan account",
+      "zero balance account",
+      "basic savings account",
+      "jan dhan yojana"
+    ],
+    "steps_hi": [
+      "नज़दीकी बैंक शाखा या बैंक मित्र के पास जाएँ",
+      "जन धन खाते का फॉर्म लें और भरें",
+      "आधार और फोटो के साथ फॉर्म जमा करें",
+      "खाता खुलने पर रुपे डेबिट कार्ड प्राप्त करें",
+      "मोबाइल नंबर बैंक खाते से जोड़ें"
+    ],
+    "steps_en": [
+      "Visit a nearby bank branch or Bank Mitra",
+      "Take and fill in the Jan Dhan account form",
+      "Submit it with Aadhaar and a photo",
+      "Receive the RuPay debit card once the account opens",
+      "Link your mobile number to the bank account"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पासपोर्ट साइज़ फोटो",
+      "मोबाइल नंबर"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Passport-size photo",
+      "Mobile number"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://pmjdy.gov.in"
+  },
+  {
+    "id": "land_records",
+    "name_hi": "ज़मीन के रिकॉर्ड (भूलेख)",
+    "name_en": "Land records (Bhulekh)",
+    "synonyms": [
+      "भूलेख",
+      "ज़मीन के रिकॉर्ड",
+      "जमीन के रिकॉर्ड",
+      "जमीन रिकॉर्ड",
+      "खसरा",
+      "खतौनी",
+      "जमाबंदी",
+      "भू अभिलेख",
+      "bhulekh",
+      "bhu lekh",
+      "land record",
+      "land records",
+      "khasra",
+      "khatauni",
+      "jamabandi",
+      "jameen record",
+      "property record",
+      "7/12",
+      "mutation",
+      "दाखिल खारिज"
+    ],
+    "steps_hi": [
+      "अपने राज्य का भूलेख या भू-अभिलेख पोर्टल खोलें",
+      "ज़िला, तहसील और गाँव चुनें",
+      "खसरा, खाता नंबर या मालिक का नाम डालें",
+      "रिकॉर्ड की नकल देखें या डाउनलोड करें",
+      "प्रमाणित नकल के लिए तहसील या पोर्टल पर आवेदन करें"
+    ],
+    "steps_en": [
+      "Open your state's Bhulekh or land records portal",
+      "Select district, tehsil and village",
+      "Enter the khasra, khata number or owner's name",
+      "View or download the record copy",
+      "Apply on the portal or at the tehsil for a certified copy"
+    ],
+    "docs_hi": [
+      "खसरा या खाता नंबर",
+      "मालिक का नाम",
+      "गाँव, तहसील और ज़िले की जानकारी"
+    ],
+    "docs_en": [
+      "Khasra or khata number",
+      "Owner's name",
+      "Village, tehsil and district details"
+    ],
+    "fee_note_hi": "यह सेवा राज्य के अनुसार अलग हो सकती है। अपने राज्य का पोर्टल देखें।",
+    "fee_note_en": "This service differs by state. Check your own state's portal.",
+    "portal": "https://bhulekh.gov.in"
+  },
+  {
+    "id": "e_shram",
+    "name_hi": "ई-श्रम कार्ड",
+    "name_en": "e-Shram card",
+    "synonyms": [
+      "ई श्रम",
+      "ई-श्रम",
+      "ई श्रम कार्ड",
+      "श्रमिक कार्ड",
+      "असंगठित श्रमिक",
+      "मजदूर कार्ड",
+      "e shram",
+      "eshram",
+      "e shram card",
+      "shramik card",
+      "labour card",
+      "unorganised worker",
+      "e-shram"
+    ],
+    "steps_hi": [
+      "ई-श्रम पोर्टल खोलें",
+      "“Register on e-Shram” चुनें और आधार से जुड़ा मोबाइल नंबर डालें",
+      "OTP से पुष्टि करें और अपनी जानकारी भरें",
+      "बैंक खाते की जानकारी भरें और जमा करें",
+      "यूनिवर्सल अकाउंट नंबर (UAN) कार्ड डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open the e-Shram portal",
+      "Choose “Register on e-Shram” and enter your Aadhaar-linked mobile number",
+      "Verify with OTP and fill in your details",
+      "Add your bank account details and submit",
+      "Download your Universal Account Number (UAN) card"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "आधार से जुड़ा मोबाइल नंबर",
+      "बैंक पासबुक"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Bank passbook"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://eshram.gov.in"
+  },
+  {
+    "id": "udyam",
+    "name_hi": "उद्यम पंजीकरण (MSME)",
+    "name_en": "Udyam registration (MSME)",
+    "synonyms": [
+      "उद्यम",
+      "उद्यम पंजीकरण",
+      "उद्यम रजिस्ट्रेशन",
+      "एमएसएमई",
+      "लघु उद्योग",
+      "udyam",
+      "udyam registration",
+      "udyog aadhaar",
+      "msme",
+      "msme registration",
+      "small business registration",
+      "udyam certificate"
+    ],
+    "steps_hi": [
+      "उद्यम पंजीकरण पोर्टल खोलें",
+      "“New Registration” चुनें और आधार नंबर से पुष्टि करें",
+      "पैन और व्यवसाय की जानकारी भरें",
+      "निवेश और टर्नओवर की जानकारी दें",
+      "OTP से जमा करें और उद्यम प्रमाण पत्र डाउनलोड करें"
+    ],
+    "steps_en": [
+      "Open the Udyam Registration portal",
+      "Choose “New Registration” and verify with your Aadhaar number",
+      "Enter PAN and business details",
+      "Provide investment and turnover details",
+      "Submit with OTP and download the Udyam certificate"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पैन कार्ड",
+      "बैंक खाता विवरण",
+      "व्यवसाय का पता"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "PAN card",
+      "Bank account details",
+      "Business address"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://udyamregistration.gov.in"
+  },
+  {
+    "id": "gst_registration",
+    "name_hi": "जीएसटी पंजीकरण",
+    "name_en": "GST registration",
+    "synonyms": [
+      "जीएसटी",
+      "जी एस टी",
+      "जीएसटी पंजीकरण",
+      "जीएसटी रजिस्ट्रेशन",
+      "gst",
+      "gst registration",
+      "gst number",
+      "gstin",
+      "gst apply",
+      "gst return",
+      "gst portal"
+    ],
+    "steps_hi": [
+      "जीएसटी पोर्टल खोलें",
+      "“Register Now” चुनें और भाग-A में पैन, मोबाइल और ईमेल भरें",
+      "OTP से पुष्टि करें और TRN प्राप्त करें",
+      "TRN से लॉगिन करके भाग-B में व्यवसाय की जानकारी भरें",
+      "दस्तावेज़ अपलोड करें और आधार या डिजिटल हस्ताक्षर से जमा करें"
+    ],
+    "steps_en": [
+      "Open the GST portal",
+      "Choose “Register Now” and enter PAN, mobile and email in Part-A",
+      "Verify with OTP and get the TRN",
+      "Log in with the TRN and fill business details in Part-B",
+      "Upload documents and submit with Aadhaar or digital signature"
+    ],
+    "docs_hi": [
+      "पैन कार्ड",
+      "आधार कार्ड",
+      "व्यवसाय के पते का प्रमाण",
+      "बैंक खाता विवरण",
+      "फोटो"
+    ],
+    "docs_en": [
+      "PAN card",
+      "Aadhaar card",
+      "Business address proof",
+      "Bank account details",
+      "Photo"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.gst.gov.in"
+  },
+  {
+    "id": "income_tax_return",
+    "name_hi": "आयकर रिटर्न (ITR)",
+    "name_en": "Income tax return (ITR)",
+    "synonyms": [
+      "आयकर रिटर्न",
+      "इनकम टैक्स रिटर्न",
+      "इनकम टैक्स",
+      "आयकर",
+      "टैक्स रिटर्न",
+      "आईटीआर",
+      "itr",
+      "income tax return",
+      "income tax",
+      "tax return",
+      "itr filing",
+      "e filing",
+      "efiling",
+      "file itr",
+      "टैक्स फाइल"
+    ],
+    "steps_hi": [
+      "आयकर ई-फाइलिंग पोर्टल खोलें और पैन से लॉगिन करें",
+      "“e-File” में “Income Tax Return” चुनें",
+      "आय के अनुसार सही फॉर्म (ITR) चुनें",
+      "आय और कटौती की जानकारी जाँचें या भरें",
+      "रिटर्न जमा करें और आधार OTP से ई-सत्यापन करें"
+    ],
+    "steps_en": [
+      "Open the Income Tax e-filing portal and log in with PAN",
+      "Under “e-File” choose “Income Tax Return”",
+      "Choose the correct ITR form for your income",
+      "Check or fill in income and deduction details",
+      "Submit the return and e-verify with Aadhaar OTP"
+    ],
+    "docs_hi": [
+      "पैन कार्ड",
+      "आधार कार्ड",
+      "फॉर्म 16 या आय का विवरण",
+      "बैंक खाता विवरण"
+    ],
+    "docs_en": [
+      "PAN card",
+      "Aadhaar card",
+      "Form 16 or income details",
+      "Bank account details"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.incometax.gov.in"
+  },
+  {
+    "id": "pm_mudra",
+    "name_hi": "मुद्रा लोन",
+    "name_en": "Mudra loan",
+    "synonyms": [
+      "मुद्रा लोन",
+      "मुद्रा योजना",
+      "मुद्रा",
+      "प्रधानमंत्री मुद्रा",
+      "mudra",
+      "mudra loan",
+      "pm mudra",
+      "mudra yojana",
+      "pmmy",
+      "small business loan",
+      "business loan"
+    ],
+    "steps_hi": [
+      "मुद्रा पोर्टल पर योजना की जानकारी देखें और शिशु, किशोर या तरुण श्रेणी चुनें",
+      "किसी बैंक या वित्तीय संस्था की शाखा में जाएँ",
+      "आवेदन फॉर्म और व्यवसाय की योजना जमा करें",
+      "पहचान, पते और व्यवसाय के दस्तावेज़ दें",
+      "बैंक की जाँच के बाद ऋण स्वीकृत होता है"
+    ],
+    "steps_en": [
+      "Read the scheme on the Mudra portal and pick Shishu, Kishor or Tarun category",
+      "Visit a bank or financial institution branch",
+      "Submit the application form and your business plan",
+      "Provide ID, address and business documents",
+      "The loan is sanctioned after the bank's checks"
+    ],
+    "docs_hi": [
+      "आधार कार्ड",
+      "पैन कार्ड",
+      "व्यवसाय का प्रमाण या योजना",
+      "बैंक स्टेटमेंट"
+    ],
+    "docs_en": [
+      "Aadhaar card",
+      "PAN card",
+      "Business proof or plan",
+      "Bank statement"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://www.mudra.org.in"
+  },
+  {
+    "id": "rti",
+    "name_hi": "सूचना का अधिकार (RTI)",
+    "name_en": "Right to Information (RTI)",
+    "synonyms": [
+      "सूचना का अधिकार",
+      "आरटीआई",
+      "आर टी आई",
+      "सूचना अधिकार",
+      "rti",
+      "right to information",
+      "rti apply",
+      "rti online",
+      "rti filing",
+      "file rti"
+    ],
+    "steps_hi": [
+      "आरटीआई ऑनलाइन पोर्टल खोलें",
+      "“Submit Request” चुनें और विभाग चुनें",
+      "अपना सवाल साफ़ और छोटे शब्दों में लिखें",
+      "आवेदन शुल्क ऑनलाइन भरें",
+      "जमा करें और पंजीकरण संख्या से जवाब की स्थिति देखें"
+    ],
+    "steps_en": [
+      "Open the RTI Online portal",
+      "Choose “Submit Request” and select the department",
+      "Write your question clearly and briefly",
+      "Pay the application fee online",
+      "Submit and track the reply with the registration number"
+    ],
+    "docs_hi": [
+      "पहचान पत्र",
+      "पता",
+      "शुल्क भुगतान का साधन"
+    ],
+    "docs_en": [
+      "ID proof",
+      "Address",
+      "A way to pay the fee"
+    ],
+    "fee_note_hi": "सटीक शुल्क और नियम आधिकारिक पोर्टल पर देखें।",
+    "fee_note_en": "Check exact fees and rules on the official portal.",
+    "portal": "https://rtionline.gov.in"
+  }
+]

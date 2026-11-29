@@ -7,32 +7,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/extra.css') }}">
 </head>
 <body>
-  <a href="#main" class="skip-link">मुख्य सामग्री पर जाएँ</a>
+  <a href="#main" class="skip-link" data-i18n="skip">मुख्य सामग्री पर जाएँ</a>
 
   <header class="topbar">
     <div class="brand">
       <span class="logo" aria-hidden="true">ज</span>
       <div>
-        <h1>जनवाणी</h1>
-        <p class="tagline">सरकारी सेवाएँ, बोलकर समझें</p>
+        <h1 data-i18n="brand">जनवाणी</h1>
+        <p class="tagline" data-i18n="tagline">सरकारी सेवाएँ, बोलकर समझें</p>
       </div>
     </div>
     <div class="controls">
-      <button id="langBtn" class="pill" aria-label="Switch language">English</button>
-      <button id="contrastBtn" class="pill" aria-label="Toggle high contrast mode">हाई कंट्रास्ट</button>
-      <button id="tourBtn" class="pill" aria-label="Replay the navigation tour">नेविगेशन डेमो</button>
+      <button id="langBtn" class="pill" data-i18n="lang.toggle" data-i18n-aria="lang.aria" aria-label="भाषा बदलें: English">English</button>
+      <button id="contrastBtn" class="pill" data-i18n="ctrl.contrast">हाई कंट्रास्ट</button>
+      <button id="tourBtn" class="pill" data-i18n="ctrl.tour">नेविगेशन डेमो</button>
     </div>
   </header>
 
-  <nav class="nav" aria-label="मुख्य मेनू">
-    <a href="#home" data-route="home">होम</a>
-    <a href="#services" data-route="services">सेवाएँ</a>
-    <a href="#scan" data-route="scan">दस्तावेज़ स्कैन</a>
-    <a href="#translate" data-route="translate">अनुवाद</a>
-    <a href="#guide" data-route="guide">कैसे उपयोग करें</a>
-    <a href="#settings" data-route="settings">सेटिंग्स</a>
+  <nav class="nav" data-i18n-aria="nav.aria" aria-label="मुख्य मेनू">
+    <a href="#home" data-route="home" data-i18n="nav.home">होम</a>
+    <a href="#services" data-route="services" data-i18n="nav.services">सेवाएँ</a>
+    <a href="#scan" data-route="scan" data-i18n="nav.scan">दस्तावेज़ स्कैन</a>
+    <a href="#translate" data-route="translate" data-i18n="nav.translate">अनुवाद</a>
+    <a href="#guide" data-route="guide" data-i18n="nav.guide">कैसे उपयोग करें</a>
+    <a href="#settings" data-route="settings" data-i18n="nav.settings">सेटिंग्स</a>
   </nav>
 
   <main id="main" tabindex="-1">
@@ -40,131 +41,160 @@
 
     <!-- HOME -->
     <section id="view-home" class="view" data-view="home" aria-labelledby="home-title">
-      <h2 id="home-title" class="view-title" tabindex="-1">होम</h2>
+      <h2 id="home-title" class="view-title" tabindex="-1" data-i18n="nav.home">होम</h2>
 
       <div class="card hero">
-        <button id="micBtn" class="mic" aria-label="बोलने के लिए दबाएँ">बोलने के लिए दबाएँ</button>
+        <div class="mic-row">
+          <button id="micBtn" class="mic" aria-pressed="false" data-i18n="home.mic">बोलने के लिए दबाएँ</button>
+          <div class="listen-controls">
+            <button id="finishBtn" class="primary finish" disabled data-i18n="mic.finish">बोलना पूरा करें</button>
+            <button id="cancelListenBtn" class="hidden" data-i18n="mic.cancel">रद्द करें</button>
+          </div>
+        </div>
         <p id="status" class="status" aria-live="polite"></p>
-        <label for="inputBox" class="label">या यहाँ लिखें</label>
-        <textarea id="inputBox" rows="3" placeholder="जैसे: जन्म प्रमाण पत्र कैसे बनवाएं?"></textarea>
-        <button id="sendBtn" class="primary" aria-label="Send question">भेजें</button>
-      </div>
-
-      <div class="card">
-        <h3>उत्तर</h3>
-        <div id="answer" class="big" aria-live="polite"></div>
+        <label for="inputBox" class="label" data-i18n="home.typeLabel">या यहाँ लिखें</label>
+        <textarea id="inputBox" rows="3" placeholder="जैसे: जन्म प्रमाण पत्र कैसे बनवाएं?" data-i18n-placeholder="home.placeholder"></textarea>
         <div class="row">
-          <button id="playBtn" aria-label="Play answer">चलाएँ</button>
-          <button id="pauseBtn" aria-label="Pause speech">रोकें</button>
-          <button id="resumeBtn" aria-label="Resume speech">फिर चलाएँ</button>
-          <button id="stopBtn" aria-label="Stop speech">बंद करें</button>
+          <button id="sendBtn" class="primary" data-i18n="home.send">भेजें</button>
+          <button id="webBtn" data-i18n="home.web">इंटरनेट पर खोजें</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 id="stepTitle">चरण</h3>
+        <h3 data-i18n="home.answer">उत्तर</h3>
+        <div id="answer" class="big" aria-live="polite"></div>
+        <ul id="sources" class="sources hidden"></ul>
+        <div class="row">
+          <button id="playBtn" data-i18n="home.play">चलाएँ</button>
+          <button id="pauseBtn" data-i18n="home.pause">रोकें</button>
+          <button id="resumeBtn" data-i18n="home.resume">फिर चलाएँ</button>
+          <button id="stopBtn" data-i18n="home.stop">बंद करें</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="stepTitle" data-i18n="home.steps">चरण</h3>
         <div id="stepText" class="big"></div>
         <div id="choices" class="row"></div>
         <div class="row">
-          <button id="prevBtn" aria-label="Previous step">पिछला</button>
-          <button id="repeatBtn" aria-label="Repeat current step">फिर से</button>
-          <button id="nextBtn" class="primary" aria-label="Next step">अगला</button>
-          <button id="docsBtn" aria-label="Show required documents">दस्तावेज़ सूची</button>
+          <button id="prevBtn" data-i18n="home.prev">पिछला</button>
+          <button id="repeatBtn" data-i18n="home.repeat">फिर से</button>
+          <button id="nextBtn" class="primary" data-i18n="home.next">अगला</button>
+          <button id="docsBtn" data-i18n="home.docs">दस्तावेज़ सूची</button>
         </div>
         <div id="docList" class="checklist"></div>
       </div>
 
-      <button id="newBtn" aria-label="Start a new conversation">नई बातचीत</button>
+      <button id="newBtn" data-i18n="home.new">नई बातचीत</button>
     </section>
 
     <!-- SERVICES -->
     <section id="view-services" class="view" data-view="services" aria-labelledby="services-title">
-      <h2 id="services-title" class="view-title" tabindex="-1">सेवाएँ</h2>
-      <p>किसी भी सेवा पर दबाएँ। उसके चरण होम पेज पर दिखेंगे।</p>
+      <h2 id="services-title" class="view-title" tabindex="-1" data-i18n="nav.services">सेवाएँ</h2>
+      <p data-i18n="svc.intro">किसी भी सेवा पर दबाएँ। उसके चरण होम पेज पर दिखेंगे।</p>
+      <label for="serviceSearch" class="label" data-i18n="svc.search">सेवा खोजें</label>
+      <input type="search" id="serviceSearch" class="text-input" autocomplete="off"
+             placeholder="जैसे: ड्राइविंग लाइसेंस, मृत्यु प्रमाण पत्र" data-i18n-placeholder="svc.searchPlaceholder">
+      <p id="serviceCount" class="note" aria-live="polite"></p>
       <div id="serviceList" class="grid"></div>
     </section>
 
     <!-- SCAN -->
     <section id="view-scan" class="view" data-view="scan" aria-labelledby="scan-title">
-      <h2 id="scan-title" class="view-title" tabindex="-1">दस्तावेज़ स्कैन</h2>
+      <h2 id="scan-title" class="view-title" tabindex="-1" data-i18n="nav.scan">दस्तावेज़ स्कैन</h2>
       <div class="card">
-        <p>दस्तावेज़ की साफ़, सीधी और रोशनी वाली फोटो लें।</p>
+        <p data-i18n="scan.intro">दस्तावेज़ की साफ़, सीधी और रोशनी वाली फोटो लें।</p>
         <div class="row">
-          <button id="camBtn" aria-label="Open camera">कैमरा खोलें</button>
-          <button id="snapBtn" class="hidden" aria-label="Take photo">फोटो लें</button>
+          <button id="camBtn" data-i18n="scan.cam">कैमरा खोलें</button>
+          <button id="snapBtn" class="hidden" data-i18n="scan.snap">फोटो लें</button>
         </div>
         <video id="video" class="hidden" playsinline autoplay muted></video>
         <canvas id="canvas" class="hidden"></canvas>
-        <label class="label" for="scanFile">या फोटो अपलोड करें (JPG या PNG)</label>
+        <label class="label" for="scanFile" data-i18n="scan.uploadLabel">या फोटो अपलोड करें (JPG या PNG)</label>
         <input type="file" id="scanFile" accept="image/jpeg,image/png">
         <progress id="ocrProgress" class="hidden" value="0" max="1"></progress>
-        <label class="label" for="ocrText">पहचाना गया टेक्स्ट (सुधार सकते हैं)</label>
+        <label class="label" for="ocrText" data-i18n="scan.textLabel">पहचाना गया टेक्स्ट (सुधार सकते हैं)</label>
         <textarea id="ocrText" rows="6"></textarea>
-        <button id="explainBtn" class="primary" aria-label="Explain document">समझाएँ</button>
+        <button id="explainBtn" class="primary" data-i18n="scan.explain">समझाएँ</button>
         <div id="docResult" class="result"></div>
+        <div id="scanActions" class="row"></div>
+        <label class="label" for="scanQuery" data-i18n="scan.query">इंटरनेट पर यह खोजा जाएगा (बदल सकते हैं)</label>
+        <input type="text" id="scanQuery" class="text-input" autocomplete="off">
+        <p class="note" data-i18n="scan.queryHelp">सिर्फ़ दस्तावेज़ का प्रकार और शीर्षक खोजा जाता है। नाम, पता और नंबर कभी नहीं भेजे जाते।</p>
+        <button id="scanWebBtn" data-i18n="scan.search">इंटरनेट पर खोजें</button>
+        <div id="scanWebAnswer" class="result" aria-live="polite"></div>
+        <ul id="scanSources" class="sources hidden"></ul>
       </div>
     </section>
 
     <!-- TRANSLATE -->
     <section id="view-translate" class="view" data-view="translate" aria-labelledby="translate-title">
-      <h2 id="translate-title" class="view-title" tabindex="-1">अनुवाद</h2>
+      <h2 id="translate-title" class="view-title" tabindex="-1" data-i18n="nav.translate">अनुवाद</h2>
       <div class="card">
-        <p>जिस दस्तावेज़ को समझना हो, उसकी फोटो या PDF अपलोड करें। अनुवाद मशीन से होगा, इसलिए इसे आधिकारिक प्रति न मानें।</p>
-        <label class="label" for="translateFile">दस्तावेज़ चुनें (JPG, PNG या PDF, 5 MB तक)</label>
+        <p data-i18n="tr.intro">जिस दस्तावेज़ को समझना हो, उसकी फोटो या PDF अपलोड करें। अनुवाद मशीन से होगा, इसलिए इसे आधिकारिक प्रति न मानें।</p>
+        <label class="label" for="translateFile" data-i18n="tr.fileLabel">दस्तावेज़ चुनें (JPG, PNG या PDF, 5 MB तक)</label>
         <input type="file" id="translateFile" accept="image/jpeg,image/png,application/pdf">
-        <button id="translateBtn" class="primary" aria-label="Translate uploaded document">अनुवाद करें</button>
+        <label class="label" for="translateTarget" data-i18n="tr.targetLabel">अनुवाद किस भाषा में चाहिए</label>
+        <select id="translateTarget">
+          <option value="auto" data-i18n="tr.target.auto">अपने आप (हिंदी ↔ English)</option>
+          <option value="en" data-i18n="tr.target.en">English</option>
+          <option value="hi" data-i18n="tr.target.hi">हिंदी</option>
+        </select>
+        <progress id="translateProgress" class="hidden" value="0" max="1"></progress>
+        <button id="translateBtn" class="primary" data-i18n="tr.btn">अनुवाद करें</button>
+        <p id="translateStatus" class="status" aria-live="polite"></p>
         <div class="grid two">
           <div>
-            <h3>मूल पाठ</h3>
-            <textarea id="translateSource" rows="8" aria-label="Original text"></textarea>
+            <h3 data-i18n="tr.source">मूल पाठ</h3>
+            <textarea id="translateSource" rows="8" data-i18n-aria="tr.source" aria-label="मूल पाठ"></textarea>
           </div>
           <div>
-            <h3>अनुवाद</h3>
-            <textarea id="translateOut" rows="8" readonly aria-label="Translated text"></textarea>
+            <h3 data-i18n="tr.out">अनुवाद</h3>
+            <textarea id="translateOut" rows="8" readonly data-i18n-aria="tr.out" aria-label="अनुवाद"></textarea>
           </div>
         </div>
-        <p class="note">यह जानकारी सामान्य मार्गदर्शन के लिए है। पक्की जानकारी के लिए आधिकारिक पोर्टल देखें।</p>
+        <p class="note" data-i18n="tr.note">यह जानकारी सामान्य मार्गदर्शन के लिए है। पक्की जानकारी के लिए आधिकारिक पोर्टल देखें।</p>
       </div>
     </section>
 
     <!-- GUIDE -->
     <section id="view-guide" class="view" data-view="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title" class="view-title" tabindex="-1">कैसे उपयोग करें</h2>
+      <h2 id="guide-title" class="view-title" tabindex="-1" data-i18n="nav.guide">कैसे उपयोग करें</h2>
       <ol class="steps">
         <li class="card">
-          <h3>1. सवाल पूछें</h3>
-          <p>बीच का बड़ा बटन दबाकर बोलें, जैसे "जन्म प्रमाण पत्र कैसे बनवाएं?" या नीचे लिखें।</p>
-          <button class="listen" data-say="बोलने के लिए बड़े बटन को दबाएँ। फिर अपना सवाल बोलें या नीचे लिखें।">सुनें</button>
+          <h3 data-i18n="guide.s1.title">1. सवाल पूछें</h3>
+          <p data-i18n="guide.s1.text">बीच का बड़ा बटन दबाकर बोलें, जैसे “जन्म प्रमाण पत्र कैसे बनवाएं?” या नीचे लिखें।</p>
+          <button class="listen" data-i18n="guide.listen" data-i18n-say="guide.s1.say">सुनें</button>
         </li>
         <li class="card">
-          <h3>2. कदम-दर-कदम सुनें</h3>
-          <p>"अगला" कहें या अगला बटन दबाएँ। "फिर से" कहने पर वही कदम दोबारा सुनाई देगा।</p>
-          <button class="listen" data-say="हर कदम के बाद अगला कहें या अगला बटन दबाएँ।">सुनें</button>
+          <h3 data-i18n="guide.s2.title">2. कदम-दर-कदम सुनें</h3>
+          <p data-i18n="guide.s2.text">“अगला” कहें या अगला बटन दबाएँ। “फिर से” कहने पर वही कदम दोबारा सुनाई देगा।</p>
+          <button class="listen" data-i18n="guide.listen" data-i18n-say="guide.s2.say">सुनें</button>
         </li>
         <li class="card">
-          <h3>3. दस्तावेज़ देखें</h3>
-          <p>"दस्तावेज़ सूची" से ज़रूरी कागज़ात देखें और उन्हें चेकबॉक्स से टिक करें।</p>
-          <button class="listen" data-say="दस्तावेज़ सूची बटन से ज़रूरी कागज़ात देखें।">सुनें</button>
+          <h3 data-i18n="guide.s3.title">3. दस्तावेज़ देखें</h3>
+          <p data-i18n="guide.s3.text">“दस्तावेज़ सूची” से ज़रूरी कागज़ात देखें और उन्हें चेकबॉक्स से टिक करें।</p>
+          <button class="listen" data-i18n="guide.listen" data-i18n-say="guide.s3.say">सुनें</button>
         </li>
         <li class="card">
-          <h3>4. फोटो या अनुवाद</h3>
-          <p>दस्तावेज़ स्कैन में फोटो लें, या अनुवाद में फाइल अपलोड करें।</p>
-          <button class="listen" data-say="दस्तावेज़ की फोटो लेने के लिए स्कैन पेज खोलें। अनुवाद के लिए अनुवाद पेज खोलें।">सुनें</button>
+          <h3 data-i18n="guide.s4.title">4. फोटो या अनुवाद</h3>
+          <p data-i18n="guide.s4.text">दस्तावेज़ स्कैन में फोटो लें, या अनुवाद में फाइल अपलोड करें।</p>
+          <button class="listen" data-i18n="guide.listen" data-i18n-say="guide.s4.say">सुनें</button>
         </li>
       </ol>
     </section>
 
     <!-- SETTINGS -->
     <section id="view-settings" class="view" data-view="settings" aria-labelledby="settings-title">
-      <h2 id="settings-title" class="view-title" tabindex="-1">सेटिंग्स</h2>
+      <h2 id="settings-title" class="view-title" tabindex="-1" data-i18n="nav.settings">सेटिंग्स</h2>
       <div class="card">
-        <label class="label" for="sizeRange">अक्षर का आकार</label>
+        <label class="label" for="sizeRange" data-i18n="set.size">अक्षर का आकार</label>
         <input type="range" id="sizeRange" min="100" max="200" step="10" value="100">
-        <label class="label" for="rateRange">बोलने की गति</label>
+        <label class="label" for="rateRange" data-i18n="set.rate">बोलने की गति</label>
         <input type="range" id="rateRange" min="0.6" max="1.2" step="0.1" value="0.9">
         <div class="row">
-          <button id="resetTourBtn">नेविगेशन डेमो फिर से देखें</button>
-          <button id="resetPrefsBtn">सेटिंग्स रीसेट करें</button>
+          <button id="resetTourBtn" data-i18n="set.resetTour">नेविगेशन डेमो फिर से देखें</button>
+          <button id="resetPrefsBtn" data-i18n="set.resetPrefs">सेटिंग्स रीसेट करें</button>
         </div>
       </div>
     </section>
@@ -177,20 +207,28 @@
       <h2 id="tourTitle"></h2>
       <p id="tourText"></p>
       <div class="row">
-        <button id="tourSkip" aria-label="Skip the tour">छोड़ें</button>
-        <button id="tourBack" aria-label="Previous tour step">पीछे</button>
-        <button id="tourNext" class="primary" aria-label="Next tour step">आगे</button>
+        <button id="tourSkip" data-i18n="tour.skip">छोड़ें</button>
+        <button id="tourBack" data-i18n="tour.back">पीछे</button>
+        <button id="tourNext" class="primary" data-i18n="tour.next">आगे</button>
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <p>यह ऐप केवल सामान्य मार्गदर्शन देता है। यह कोई आवेदन जमा नहीं करता।</p>
+    <p data-i18n="footer">यह ऐप केवल सामान्य मार्गदर्शन देता है। यह कोई आवेदन जमा नहीं करता।</p>
   </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- ORDER MATTERS: i18n and speech must load before the others -->
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/i18n_extra.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ocr.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/web.js') }}"></script>
   <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
   <script src="{{ url_for('static', filename='js/router.js') }}"></script>
   <script src="{{ url_for('static', filename='js/intent.js') }}"></script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/translate.js') }}"></script>
 </body>
 </html>
