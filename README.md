@@ -1,7 +1,5 @@
 # Janavani (जनवाणी)
 
-# Janavani (जनवाणी)
-
 A voice-first web app that helps people in India find and complete government services, in **Hindi and English**. Speak or type a question, and Janavani explains the steps and reads the answer aloud. If it has no ready answer, it searches the internet and marks which sources are official government sites.
 
 ## Features
