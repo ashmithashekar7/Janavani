@@ -395,3 +395,10 @@ body.hc .step-list li.current { background: #ffd400; color: #000; }
 }
 .logo svg { display: block; }
 body.hc .logo { background: #000; border: 2px solid #ffd400; }
+.hist-card { margin: 12px 0; }
+.hist-card h3 { font-size: 1em; color: var(--brand); margin: 0 0 6px; }
+.hist-q { font-weight: 600; margin: 4px 0; word-break: break-word; }
+.hist-card details { margin: 8px 0; }
+.hist-card summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.hist-card summary:focus-visible { outline: 3px solid var(--focus); }
+#historyClearBtn { margin-top: 12px; }

@@ -44,6 +44,7 @@
     <a href="#translate" data-route="translate" data-i18n="nav.translate">अनुवाद</a>
     <a href="#guide" data-route="guide" data-i18n="nav.guide">कैसे उपयोग करें</a>
     <a href="#settings" data-route="settings" data-i18n="nav.settings">सेटिंग्स</a>
+    <a href="#history" data-route="history" data-i18n="nav.history">इतिहास</a>
   </nav>
 
   <main id="main" tabindex="-1">
@@ -222,6 +223,14 @@
         </div>
       </div>
     </section>
+        <!-- HISTORY -->
+    <section id="view-history" class="view" data-view="history" aria-labelledby="history-title">
+      <h2 id="history-title" class="view-title" tabindex="-1" data-i18n="nav.history">इतिहास</h2>
+      <p id="historyIntro" class="note"></p>
+      <div id="historyList"></div>
+      <button id="historyClearBtn" class="primary"></button>
+    </section>
+    
   </main>
 
   <!-- Guided tour -->
@@ -254,5 +263,6 @@
   <script src="{{ url_for('static', filename='js/intent.js') }}"></script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
   <script src="{{ url_for('static', filename='js/translate.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/history.js') }}"></script>
 </body>
 </html>
