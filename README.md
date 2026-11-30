@@ -70,6 +70,3 @@ Use **Chrome or Edge** for voice input. Other browsers may not support speech re
 
 Janavani is a guide, not an official government site. Always confirm details on the official portal before you apply.
 
-## License
-
-Add your license here (for example, MIT).
