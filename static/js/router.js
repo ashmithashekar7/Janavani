@@ -4,8 +4,8 @@
   const t = (key, vars) => I18N.t(key, vars);
 
   const TOUR_KEY = 'janavani_tour_done';
-  const ROUTES = ['home', 'services', 'scan', 'translate', 'guide', 'settings', 'history'];
-  const TOUR_ROUTES = ROUTES.slice(0, 6);   // the tour covers the six original screens   // same order as the nav
+  const ROUTES = ['home', 'services', 'scan', 'translate', 'guide', 'settings'];
+  const TOUR_ROUTES = ROUTES;   // same order as the nav
 
   let tourIndex = 0;
   let tourOpen = false;

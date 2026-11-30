@@ -68,8 +68,8 @@
             </button>
           </div>
           <div class="row mic-actions">
-            <button id="finishBtn" aria-label="Finish speaking">बात पूरी हुई</button>
-            <button id="cancelListenBtn" aria-label="Cancel listening">रद्द करें</button>
+            <button id="finishBtn" class="..." data-i18n="mic.finish">बोलना पूरा करें</button>
+            <button id="cancelListenBtn" class="..." data-i18n="mic.cancel">रद्द करें</button>
           </div>
         </div>
         <p id="status" class="status" aria-live="polite"></p>
@@ -84,16 +84,15 @@
 
       <div class="card answer-card">
         <div>
-          <h3>उत्तर</h3>
+          <h3 data-i18n="home.answer">उत्तर</h3>
           <div id="answer" class="big" aria-live="polite"></div>
           <div id="sources" class="sources hidden" aria-live="polite"></div>
         </div>
-        <div class="answer-controls">
-          <button id="playBtn" aria-label="Play answer">▶ चलाएँ</button>
-          <button id="pauseBtn" aria-label="Pause speech">⏸ रोकें</button>
-          <button id="resumeBtn" aria-label="Resume speech">⏯ फिर चलाएँ</button>
-          <button id="stopBtn" aria-label="Stop speech">⏹ बंद करें</button>
-        </div>
+       <div class="answer-controls">
+  <button id="playBtn"><span aria-hidden="true">▶</span> <span data-i18n="home.play">चलाएँ</span></button>
+  <button id="pauseBtn"><span aria-hidden="true">⏸</span> <span data-i18n="home.pause">रोकें</span></button>
+  <button id="resumeBtn"><span aria-hidden="true">⏯</span> <span data-i18n="home.resume">फिर चलाएँ</span></button>
+  <button id="stopBtn"><span aria-hidden="true">⏹</span> <span data-i18n="home.stop">बंद करें</span></button>
       </div>
 
       <div class="card">

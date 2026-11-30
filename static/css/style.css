@@ -1,4 +1,56 @@
-/* ==========================================================
+:root {
+  --bg: #f4f7fd;
+  --fg: #101a33;
+  --muted: #5a6882;
+  --card: #ffffff;
+  --card-2: #f0f4fc;
+  --line: rgba(16, 26, 51, 0.10);
+  --brand: #1f5fe0;
+  --brand-2: #6a3df0;
+  --brand-dark: #0b3d91;
+  --accent: #ff9f1c;
+  --good: #12a150;
+  --focus: #1f5fe0;
+  --fs: 1;
+  --radius: 22px;
+  --shadow: 0 1px 2px rgba(16, 26, 51, .05), 0 12px 32px rgba(31, 95, 224, .10);
+  --grad: linear-gradient(135deg, var(--brand), var(--brand-2));
+  --glass: rgba(255, 255, 255, .72);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #0a1020;
+    --fg: #e9eefc;
+    --muted: #97a5c4;
+    --card: #131c33;
+    --card-2: #1a2543;
+    --line: rgba(233, 238, 252, 0.12);
+    --brand: #5b8dff;
+    --brand-2: #9a73ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 36px rgba(0, 0, 0, .35);
+    --glass: rgba(19, 28, 51, .72);
+  }
+}
+body.hc {
+  --bg: #000; --fg: #fff; --muted: #fff; --card: #000; --card-2: #000;
+  --line: #ffd400; --brand: #ffd400; --brand-2: #ffd400; --brand-dark: #ffd400;
+  --accent: #ffd400; --focus: #ffd400; --shadow: none; --glass: #000;
+  --grad: #ffd400;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: calc(18px * var(--fs));
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+ /* ==========================================================
    Janavani — modern UI
    Themes: light (default), dark (system), high contrast (button)
    ========================================================== */
@@ -273,59 +325,4 @@ body.hc .btn-link { color: #ffd400; border-color: #ffd400; }
   .listen-controls { width: 100%; align-items: stretch; }
   .listen-controls button { width: 100%; }
   .hero-card { padding: 26px 14px 20px; border-radius: 26px; }
-}
-/* ---- Our logo and voice visuals (added after the design) ---- */
-.logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: initial;
-  font-size: initial;
-  font-weight: initial;
-  display: grid;
-  place-items: center;
-  border: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
-}
-.logo svg { display: block; }
-body.hc .logo { background: #000; border: 2px solid #ffd400; }
-
-.mic-wrap {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  margin: 10px auto 16px;
-  display: grid;
-  place-items: center;
-}
-.ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px solid var(--brand);
-  opacity: 0;
-  pointer-events: none;
-}
-.mic-wrap.listening .ring { animation: pulse 1.6s ease-out infinite; }
-.mic-wrap.listening .r2 { animation-delay: 0.5s; }
-.mic-wrap.listening .r3 { animation-delay: 1s; }
-@keyframes pulse {
-  0%   { transform: scale(0.7); opacity: 0.9; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
-.mic-wrap .mic { position: relative; z-index: 1; width: 170px; height: 170px; margin: 0; }
-.mic svg { display: block; }
-.bars { display: none; gap: 3px; align-items: flex-end; height: 16px; }
-.bars i { display: block; width: 4px; height: 6px; background: #fff; border-radius: 2px; }
-.mic-wrap.listening .bars { display: flex; }
-.mic-wrap.listening .bars i { animation: eq 0.9s ease-in-out infinite; }
-.mic-wrap.listening .bars i:nth-child(2) { animation-delay: 0.15s; }
-.mic-wrap.listening .bars i:nth-child(3) { animation-delay: 0.3s; }
-.mic-wrap.listening .bars i:nth-child(4) { animation-delay: 0.45s; }
-.mic-wrap.listening .bars i:nth-child(5) { animation-delay: 0.6s; }
-@keyframes eq {
-  0%, 100% { height: 4px; }
-  50%      { height: 16px; }
 }

@@ -20,6 +20,8 @@
   let starting = false;       // waiting for the microphone permission
   let webCtl = null;          // AbortController of the running internet lookup
   let serviceFilter = '';
+  let webActive = false;      // true while the answer box shows an internet answer
+  let lastLookup = null;      // the question behind that answer, so it can be re-run in the other language
 
   /* ---------- Language helpers ---------- */
   const isHi = () => I18N.get() === 'hi';
@@ -43,6 +45,7 @@
   }
 
   function show(builder, opts) {
+    webActive = false;
     answerBuilder = typeof builder === 'function' ? builder : () => builder;
     const text = answerBuilder();
     $('answer').textContent = text;
@@ -78,6 +81,8 @@
 
   function cancelLookup() {
     if (webCtl) { webCtl.abort(); webCtl = null; }
+    quiet('webBtn', b => { b.disabled = false; });
+    $('status').textContent = '';
   }
 
   async function lookupOnline(question, opts) {
@@ -95,7 +100,12 @@
     $('status').textContent = t('web.searching');
     quiet('webBtn', b => { b.disabled = true; });
 
-    const res = await Web.ask(q, { context: opts.context || '', lang: I18N.get(), signal: ctl.signal });
+    let res;
+    try {
+      res = await Web.ask(q, { context: opts.context || '', lang: I18N.get(), signal: ctl.signal });
+    } catch (e) {
+      res = { ok: false, error: 'network' };
+    }
 
     if (webCtl !== ctl) return;           // a newer question replaced this one
     webCtl = null;
@@ -108,6 +118,8 @@
       const official = !!res.official_found;
       show(() => (official ? t('web.introOfficial') : t('web.introOther')) + ' ' + body + ' ' + t('web.verify'),
         { interrupt: true });
+      webActive = true;
+      lastLookup = { q, context: opts.context || '' };
       quiet('sources', el => Web.renderSources(el, (res.sources || []).concat([searchLinkSource(q)])));
     } else {
       const key = Web.errorKey(res);
@@ -171,7 +183,7 @@
       const h = document.createElement('h3');
       h.textContent = nameFor(s);
       const p = document.createElement('p');
-      p.textContent = isHi() ? s.name_en : s.name_hi;
+      p.textContent = isHi() ? s.name_en : '';
       const row = document.createElement('div');
       row.className = 'row';
 
@@ -187,7 +199,9 @@
       more.addEventListener('click', () => askAboutService(s));
 
       row.append(btn, more);
-      card.append(h, p, row);
+      card.append(h);
+      if (p.textContent) card.append(p);
+      card.append(row);
       box.append(card);
     });
   }
@@ -197,6 +211,7 @@
     stepIndex = 0;
     docsShown = false;
     $('docList').innerHTML = '';
+    renderSteps();
     lookupOnline(`${s.name_en} how to apply documents required fees`, { context: '' });
   }
 
@@ -205,16 +220,20 @@
     const box = $('choices');
     box.innerHTML = '';
     if (!current) return;
-    const a = document.createElement('a');
-    a.className = 'btn-link';
-    a.href = current.portal;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = t('svc.portal');
     const b = document.createElement('button');
     b.textContent = t('web.more');
     b.addEventListener('click', () => askAboutService(current));
-    box.append(a, b);
+    if (current.portal) {
+      const a = document.createElement('a');
+      a.className = 'btn-link';
+      a.href = current.portal;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = t('svc.portal');
+      box.append(a, b);
+    } else {
+      box.append(b);
+    }
   }
 
   function renderChoices(list) {
@@ -427,7 +446,8 @@
       }
 
       // 2. Is it a short command like next / back / repeat?
-      const cmd = words <= 4 ? findCommand(alts) : null;
+      let cmd = words <= 4 ? findCommand(alts) : null;
+      if ((cmd === 'fresh' || cmd === 'stop') && words > 2) cmd = null;   // "new ration card" is a search, not a reset
       const needsService = cmd && STEP_COMMANDS.includes(cmd) && !current;
       if (cmd && !(needsService && words > 2)) return runCommand(cmd);
     }
@@ -444,9 +464,11 @@
      ========================================================== */
   function setListening(on) {
     $('micWrap').classList.toggle('listening', on);
-    $('micLabel').textContent = on
+    const label = on
       ? (isHi() ? 'सुन रहा हूँ...' : 'Listening...')
       : (isHi() ? 'बोलने के लिए दबाएँ' : 'Tap to speak');
+    $('micLabel').textContent = label;
+    $('micBtn').setAttribute('aria-label', label);
   }
 
   // Shows the mic state that is currently true (used after start, stop and language change).
@@ -637,6 +659,7 @@
   $('langBtn').addEventListener('click', () => I18N.toggle());
 
   I18N.onChange(() => {
+    const redo = webActive && lastLookup ? lastLookup : null;   // internet answer: fetch it again in the new language
     // Static text was already swapped by i18n.js. Re-draw the dynamic parts.
     if (recognition) {
       recognition.silent = true;
@@ -655,6 +678,7 @@
     setListeningUI();
     refreshVoiceBanner();
     Speech.speak(t('lang.changed'), { interrupt: true });
+    if (redo) lookupOnline(redo.q, { context: redo.context });
   });
 
   /* ---------- Settings: voice speed ---------- */
