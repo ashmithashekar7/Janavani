@@ -383,3 +383,15 @@ body.hc .step-list li.current { background: #ffd400; color: #000; }
 .sources a { display: block; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--brand); text-decoration: none; color: var(--fg); font-weight: 600; }
 .sources a:hover { background: var(--bg); }
 .mic-actions { margin-top: 8px; }
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+.logo svg { display: block; }
+body.hc .logo { background: #000; border: 2px solid #ffd400; }
